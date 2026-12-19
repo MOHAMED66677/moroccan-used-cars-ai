@@ -1,12 +1,3 @@
----
-title: Moroccan Used Cars AI
-colorFrom: gray
-colorTo: yellow
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # Moroccan Used Cars AI
 
 Le juste prix d'une voiture d'occasion au Maroc : estimation du prix, vérification d'annonces et chatbot

@@ -306,9 +306,9 @@ class ConversationManager:
 
     def _update_slots(self, s: Session, e):
         sl = s.slots
-        # A different car resets the old car details (but not the budget / price)
+        # A different car resets the old car details and its asking price (but not the budget)
         if e.brand and sl.get("brand") and e.brand != sl["brand"]:
-            for k in CAR_SLOTS:
+            for k in (*CAR_SLOTS, "price"):
                 sl.pop(k, None)
         if e.model and sl.get("model") and e.model != sl["model"]:
             for k in ("year", "mileage_km", "model_assumed"):

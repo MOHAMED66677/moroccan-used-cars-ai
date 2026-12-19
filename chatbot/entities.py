@@ -298,6 +298,13 @@ def _arabic_to_latin(t: str) -> str:
     return t
 
 
+def _partial_in_brand(t: str, catalog: Catalog, brand: str) -> bool:
+    """Does the text contain the first word of a model of this brand? ("golf" -> Volkswagen: yes)"""
+    return any(d["first_word"] and len(d["first_word"]) >= 4 and d["first_word"] not in COMMON_WORDS
+               and re.search(r"(?<![a-z0-9])" + d["first_word"] + r"(?![a-z0-9])", t)
+               for d in catalog.models_by_brand.get(brand, []))
+
+
 def extract(text: str, catalog: Catalog, known_brand: str = None) -> Entities:
     """Find all entities in a user message. `known_brand` = brand remembered from the conversation."""
     e = Entities()
@@ -337,6 +344,12 @@ def extract(text: str, catalog: Catalog, known_brand: str = None) -> Entities:
             m = d["pattern"].search(t)
             if m:
                 candidates.append((d["length"], d["count"], b, d, m.span()))
+    if not candidates and known_brand and not e.brand:
+        # The remembered brand has no such model: the user may be talking about ANOTHER car
+        # ("Golf 7..." then "logan 2017"). Look for a well-known model of any brand.
+        other = extract(text, catalog)
+        if other.model and other.brand != known_brand and not _partial_in_brand(t, catalog, known_brand):
+            return other
     if candidates:
         _, _, b, d, span = max(candidates, key=lambda c: (c[0], c[1]))   # longest, then most common
         e.model, e.brand = d["name"], e.brand or b

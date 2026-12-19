@@ -1,8 +1,0 @@
-# Render blueprint: one free web service built from the Dockerfile
-services:
-  - type: web
-    name: moroccan-used-cars-ai
-    runtime: docker
-    plan: free
-    region: frankfurt
-    healthCheckPath: /api/about

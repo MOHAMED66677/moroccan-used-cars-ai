@@ -3,7 +3,13 @@
 Le juste prix d'une voiture d'occasion au Maroc : estimation du prix, vérification d'annonces et chatbot
 qui comprend le français, la darija (lettres latines) et l'arabe. Projet étudiant, sans API payante.
 
-## Lancer le site
+**Essayer en ligne : https://mohamed66677.github.io/moroccan-used-cars-ai/**
+
+La version en ligne n'a pas de serveur : le même chatbot Python tourne dans le navigateur du visiteur
+(Pyodide, dossier `web/`). Le premier chargement prend une dizaine de secondes. La réécriture en darija par Ollama
+n'y est pas disponible.
+
+## Lancer le site sur son ordinateur
 
 ```bash
 pip install -r requirements.txt
@@ -29,6 +35,7 @@ Les phrases de test ont été écrites par l'équipe : ce n'est pas une évaluat
 - `chatbot/` : intentions, entités, émotions, conversation, outils
 - `notebooks/` : nettoyage, modèles, chatbot
 - `train_intents.py`, `train_emotions.py`, `test_chatbot.py` : entraînement et tests
+- `web/` : version en ligne (`python web/build.py` la construit, `python web/test_site.py` la teste)
 - `blender/grand_taxi.py` : modèle 3D du grand taxi
 
 La réécriture des réponses en darija par un modèle local (Ollama) est optionnelle.
@@ -36,6 +43,6 @@ La réécriture des réponses en darija par un modèle local (Ollama) est option
 ## Crédits
 
 - Données : MUCars-2024, Mendeley Data, DOI 10.17632/vjrbcb2rrt.2, CC BY 4.0 (nettoyées et filtrées pour ce projet)
-- Three.js (MIT) ; polices Inter Tight, IBM Plex et Aref Ruqaa (OFL)
+- Pyodide (MPL 2.0), chargé depuis jsDelivr ; Three.js (MIT) ; polices Inter Tight, IBM Plex et Aref Ruqaa (OFL)
 
 Conseil indicatif, pas une garantie : faites toujours inspecter la voiture et vérifier les papiers.

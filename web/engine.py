@@ -27,7 +27,7 @@ def chat(d):
             bot.sessions[sid] = pickle.loads(base64.b64decode(saved))
         except Exception:
             pass                                           # unreadable state: simply start a new conversation
-    r = bot.handle(msg, sid, darija_llm=False)
+    r = bot.handle(msg, sid, darija=d.get("darija") is not False)
     r["_saved"] = base64.b64encode(pickle.dumps(bot.sessions[r["session_id"]])).decode()
     return r
 

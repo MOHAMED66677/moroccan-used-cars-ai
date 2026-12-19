@@ -160,7 +160,7 @@ print("Conversation 18: frustration, then repeated misunderstanding")
 bot.use_llm = False            # deterministic: tests our own rules, not the LLM's guesses
 r = talk(["chhal tswa", "nta ma fahem walo", "blabla", "hmmm"])
 bot.use_llm = True
-check("apologises and repeats the question", "simplement" in r[1]["reply"] and "marque" in r[1]["reply"], r[1]["reply"][:80])
+check("apologises and repeats the question", any(w in r[1]["reply"] for w in ("sahla", "chwiya")) and "marque" in r[1]["reply"], r[1]["reply"][:80])
 check("after 2 misunderstandings: examples to copy", "copiez" in r[3]["reply"], r[3]["reply"][:80])
 
 print("Conversation 19: tight budget said with feelings")

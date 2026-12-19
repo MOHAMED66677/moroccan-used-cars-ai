@@ -64,9 +64,14 @@ async def main(url):
             await expect(page).to_have_title(__import__("re").compile("Donn|propos", 2))
             await page.locator('.nav-links a[href$="/chat"]').first.click()
             await ask(page, "w chhal katn9ss f l3am ?", "Golf 7")
-            await ask(page, "شحال تسوى لوغان 2017؟", "kilométrage")
+            await ask(page, "شحال تسوى لوغان 2017؟", "الكيلومتراج")
+            await expect(page.locator(".msg-bot .bubble").last).to_have_attribute("dir", "rtl")
+            await ask(page, "120000", "درهم"); await shot(page, "chat_ar")
             await ask(page, "logan wla sandero 2018 ?", "Dacia Sandero")
-            await ask(page, "khayef ytnsab 3liya", "arnaques")
+            await ask(page, "khayef ytnsab 3liya", "l3arboun")
+            await ask(page, "Combien vaut une Clio 2018 ?", "kilométrage")
+            await page.locator("label", has=page.locator("#darija-toggle")).first.click()
+            await ask(page, "wach logan 2018 b 9 mlyon, 120000 km mzyana ?", "Recommandation")
 
         async def verifier():
             page, _ = await visit("verifier", "verifier")
@@ -90,7 +95,7 @@ async def main(url):
 
         async def phone():
             page, _ = await visit("phone", "chat", viewport={"width": 390, "height": 844}, device_scale_factor=2, has_touch=True, is_mobile=True)
-            await ask(page, "bghit tomobil l l3ayla b 12 mlyon", "familiale")
+            await ask(page, "bghit tomobil l l3ayla b 12 mlyon", "t9der tl9a")
             wide = await page.evaluate("document.documentElement.scrollWidth - innerWidth")
             if wide > 0: problems.append(f"phone: page too wide by {wide}px")
             await shot(page, "phone")

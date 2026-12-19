@@ -7,6 +7,7 @@ import random
 
 from .text_utils import display_name, fmt_mad
 from .tools import USAGE_FR
+from .emotions import FR_TEXTS as EQ              # noqa: F401  (emotional sentences, used as voice(...).EQ)
 
 DISCLAIMER = ("*Ceci est un conseil basé sur ~73 000 annonces marocaines de 2024, pas une garantie. "
               "Faites toujours inspecter la voiture par un mécanicien et vérifiez les papiers.*")
@@ -32,6 +33,9 @@ UNKNOWN = [
     "Désolé, je n'ai pas compris . Je suis spécialisé dans les voitures d'occasion.",
     "Hmm, je ne suis pas sûr de comprendre. Je parle surtout de voitures d'occasion .",
 ]
+NO_BRAND = "D'accord, sans préférence de marque. "
+NOTED = "Noté. "
+NO_CAR = "Je n'ai pas reconnu de voiture. "
 RESET = "C'est noté, on recommence à zéro.  Quelle voiture voulez-vous analyser ?"
 
 # Questions for missing details

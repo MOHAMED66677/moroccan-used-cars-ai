@@ -250,7 +250,8 @@ def negotiation_plan(r: dict) -> dict:
     """Three numbers for the negotiation: first offer, target, walk-away price (never above the asking price)."""
     asking, fair, low, high = r["asking_price"], r["fair_price"], r["low"], r["high"]
     target = min(fair, asking * 0.97)
-    opening = max(low * 0.97, target * 0.93)
+    # (a very cheap car is already under the usual range: the first offer must still stay below the target)
+    opening = min(max(low * 0.97, target * 0.93), target * 0.96)
     walk_away = min(asking, max(target, (fair + high) / 2))
     return {"opening": _round(opening), "target": _round(target), "walk_away": _round(walk_away)}
 
@@ -266,9 +267,25 @@ def negotiation_text(r: dict) -> str:
             "• Restez calme et soyez prêt à partir : c'est votre meilleur argument.")
 
 
+FR_TEXTS = {            # the French sentences used by adapt(); darija.py gives the same keys in Darija
+    "OPENERS": OPENERS, "SAFETY": SAFETY_TIPS, "STEPS": BEGINNER_STEPS, "CHEAP": CHEAP_RELIABLE.split(" Dites-moi")[0],
+    "EXAMPLES": EXAMPLES_TO_COPY, "SUPPORT": SUPPORT_NO_TASK, "NEGOTIATION": negotiation_text,
+    "HELLO": "Enchanté, {name} !", "HELP": "Comment puis-je vous aider ?", "COMMA": ", ",
+    "LOST": "Je n'arrive pas à comprendre cette demande, désolé{name}. ",
+    "HONEST_JOY": "Je comprends que cette voiture vous plaise, mais je dois être honnête avec vous.",
+    "HONEST": "Je préfère être honnête avec vous :",
+    "MORE_ADS": "Ne vous découragez pas : il y a beaucoup d'autres annonces. Envoyez-moi la suivante et je la vérifie.",
+    "GOOD_NEWS": "Bonne nouvelle !",
+    "URGENT": "Même pressé, prenez **30 minutes** pour l'inspection : c'est ce qui évite les mauvaises surprises.",
+    "FORM": "Si vous préférez, le formulaire **Vérifier une annonce** fait la même analyse sans discussion.",
+}
+
+
 def adapt(reply: str, emo: Emotion, mood: dict, language: str, intent: str, result_type, result,
-          disclaimer: str, capabilities: str, pending: str = "") -> str:
-    """Return the reply with emotional intelligence added. `mood` = the session memory (a dict)."""
+          disclaimer: str, capabilities: str, pending: str = "", texts: dict = None) -> str:
+    """Return the reply with emotional intelligence added. `mood` = the session memory (a dict).
+    `texts` = the sentences to use (French by default, see darija.py for the others)."""
+    x = texts or FR_TEXTS
     lang = language if language in ("fr", "darija", "darija_ar") else "fr"
     name = mood.get("name")
     feeling = emo.name
@@ -279,70 +296,69 @@ def adapt(reply: str, emo: Emotion, mood: dict, language: str, intent: str, resu
 
     # --- the user only said their name ---
     if mood.pop("name_new", False):
-        hello = f"Enchanté, {name} !"
+        hello = x["HELLO"].format(name=name)
         if mood.get("unknown_now"):
-            return hello + " Comment puis-je vous aider ?\n\n" + capabilities
+            return hello + " " + x["HELP"] + "\n\n" + capabilities
         reply = hello + " " + reply
 
     # --- a feeling but no car task: support + a concrete next step (instead of "je n'ai pas compris") ---
-    if mood.get("unknown_now") and feeling and feeling in SUPPORT_NO_TASK and emo.source == "lexicon":
-        support = SUPPORT_NO_TASK[feeling]
+    if mood.get("unknown_now") and feeling and feeling in x["SUPPORT"] and emo.source == "lexicon":
+        support = x["SUPPORT"][feeling]
         if feeling == "scam":
             mood["tips_scam"] = True
         if feeling in ("worry", "beginner"):
             mood["tips_beginner"] = True
         if pending:                       # we were waiting for an answer: support first, then the question again
-            support = SUPPORT_NO_TASK[feeling] if feeling in ("scam", "money_stress") else ""
-            return (_pick(OPENERS[feeling][lang], mood) + ("\n\n" + support if support else "") + pending).strip()
-        return _pick(OPENERS[feeling][lang], mood) + "\n\n" + support
+            support = x["SUPPORT"][feeling] if feeling in ("scam", "money_stress") else ""
+            return (_pick(x["OPENERS"][feeling][lang], mood) + ("\n\n" + support if support else "") + pending).strip()
+        return _pick(x["OPENERS"][feeling][lang], mood) + "\n\n" + support
 
     # --- misunderstood several times in a row: change strategy, give examples to copy ---
     if mood.get("unknown_now") and mood.get("unknown_streak", 0) >= 2:
-        return ("Je n'arrive pas à comprendre cette demande, désolé"
-                + (f", {name}" if name else "") + ". " + EXAMPLES_TO_COPY)
+        return x["LOST"].format(name=x["COMMA"] + name if name else "") + x["EXAMPLES"]
 
     opener = ""
     if feeling and intent not in ("greeting", "thanks"):
-        opener = _pick(OPENERS[feeling][lang], mood)
+        opener = _pick(x["OPENERS"][feeling][lang], mood)
         if name and feeling in ("worry", "frustration", "sadness", "scam") and not opener.startswith(name):
-            opener = f"{name}, " + opener[0].lower() + opener[1:]
+            opener = name + x["COMMA"] + opener[0].lower() + opener[1:]
 
     # --- bad / good news said the human way (evaluation results) ---
     if result_type == "evaluation" and result:
         decision = result.get("decision")
         if decision == "Ne pas acheter":
-            soft = ("Je comprends que cette voiture vous plaise, mais je dois être honnête avec vous."
-                    if feeling == "joy" else "Je préfère être honnête avec vous :")
+            soft = x["HONEST_JOY"] if feeling == "joy" else x["HONEST"]
             opener = soft if not opener or feeling == "joy" else opener + " " + soft
-            reply = _before_disclaimer(reply, "Ne vous découragez pas : il y a beaucoup d'autres annonces. "
-                                              "Envoyez-moi la suivante et je la vérifie.", disclaimer)
+            reply = _before_disclaimer(reply, x["MORE_ADS"], disclaimer)
         elif decision == "Acheter" and not opener:
-            opener = "Bonne nouvelle !"
+            opener = x["GOOD_NEWS"]
         if decision == "Négocier":
-            reply = _before_disclaimer(reply, negotiation_text(result), disclaimer)
+            reply = _before_disclaimer(reply, x["NEGOTIATION"](result), disclaimer)
         if feeling == "urgency":
-            reply = _before_disclaimer(reply, "Même pressé, prenez **30 minutes** pour l'inspection : "
-                                              "c'est ce qui évite les mauvaises surprises.", disclaimer)
+            reply = _before_disclaimer(reply, x["URGENT"], disclaimer)
 
     # --- useful tips, given once per conversation. Only when the precise word list found the feeling:
     #     a guess of the ML model changes the tone (opener) but never adds long blocks of advice ---
     sure = emo.source == "lexicon"
     if feeling == "scam" and sure and not mood.get("tips_scam"):
         mood["tips_scam"] = True
-        reply = _before_disclaimer(reply, SAFETY_TIPS, disclaimer)
+        if result_type:
+            reply = _before_disclaimer(reply, x["SAFETY"], disclaimer)
+        else:                                     # the bot asks a question: tips first, question last
+            reply = x["SAFETY"] + "\n\n" + reply
     if sure and ("beginner" in emo.all or (feeling == "worry" and result_type)) and not mood.get("tips_beginner"):
         mood["tips_beginner"] = True
         if result_type:
-            reply = _before_disclaimer(reply, BEGINNER_STEPS, disclaimer)
+            reply = _before_disclaimer(reply, x["STEPS"], disclaimer)
         else:                                     # the bot asks a question: tips first, question last
-            reply = BEGINNER_STEPS + "\n\n" + reply
+            reply = x["STEPS"] + "\n\n" + reply
 
     if feeling == "money_stress" and sure and not result_type and not mood.get("tips_money"):
         mood["tips_money"] = True                 # reliable cheap models first, then the bot's question
-        reply = CHEAP_RELIABLE.split(" Dites-moi")[0] + "\n\n" + reply
+        reply = x["CHEAP"] + "\n\n" + reply
 
     # --- frustration that repeats: offer the simpler way ---
     if feeling == "frustration" and mood.get("frustration", 0) >= 2 and not result_type:
-        reply += "\n\nSi vous préférez, le formulaire **Vérifier une annonce** fait la même analyse sans discussion."
+        reply += "\n\n" + x["FORM"]
 
     return (opener + "\n\n" + reply) if opener else reply

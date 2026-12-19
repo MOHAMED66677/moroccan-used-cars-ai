@@ -91,7 +91,7 @@ class CarTools:
             verdict = "Trop cher"
 
         # --- warnings ---
-        warnings, risky = [], False
+        warnings, risky, risk_codes = [], False, []
         if p["reliability"] == "faible":
             warnings.append(f"Modèle rare ({p['n_similar_listings']} annonces seulement dans nos données) : "
                             "l'estimation est moins fiable.")
@@ -106,6 +106,7 @@ class CarTools:
             warnings.append("Kilométrage anormalement bas pour l'âge de la voiture : vérifiez qu'il est réel "
                             "(carnet d'entretien, contrôle technique).")
             risky = True
+            risk_codes.append("low_km")
         if age >= VERY_OLD_AGE:
             warnings.append(f"Voiture très ancienne ({age} ans) : pièces, fiabilité et sécurité à vérifier.")
             risky = True
@@ -142,7 +143,7 @@ class CarTools:
                            "inspection et une négociation.")
 
         return {**p, "asking_price": asking_price, "diff_pct": round(diff_pct, 1), "verdict": verdict,
-                "decision": decision, "reasons": reasons, "warnings": warnings}
+                "decision": decision, "reasons": reasons, "warnings": warnings, "risk_codes": risk_codes}
 
     # ------------------------------------------------------------------------------------------
     # Tool 3: cars_in_budget

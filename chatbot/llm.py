@@ -6,16 +6,11 @@ The LLM is a HELPER, never the boss:
     which tool to call;
   * every price comes from our XGBoost tools, never from the LLM.
 
-The LLM has two jobs:
-  1. understand(): when our classifier is not sure, read the message and return its INTENT as JSON.
-     Measured on our laptop: Atlas-Chat-2B understands the meaning well but reads Darija numbers badly
-     ("6 lmlyon" -> 10 000 DH instead of 60 000), so we keep ONLY the intent and the "any brand" flag:
-     all numbers come from our regex rules (chatbot/entities.py), which are tested.
-  2. rewrite(): when the user writes in Darija, turn our French answer into natural Darija.
-     GUARDRAIL: every number in the LLM answer must exist in our answer, and the recommendation
-     (Acheter / Négocier / Ne pas acheter) must be the same, otherwise we keep our own answer.
-     Measured speed on an Intel i5-8265U without GPU: ~20 s to understand, ~45 s to rewrite a verdict,
-     so the Darija rewrite is an option the user switches on in the chat page.
+The LLM has one job, understand(): when our classifier is not sure, read the message and return its INTENT.
+Measured on our laptop: Atlas-Chat-2B understands the meaning well but reads Darija numbers badly
+("6 lmlyon" -> 10 000 DH instead of 60 000), so we keep ONLY the intent and the "any brand" flag:
+all numbers come from our regex rules (chatbot/entities.py), which are tested.
+The Darija ANSWERS do not need it: they are written by hand in chatbot/darija.py (instant, same numbers).
 
 If Ollama is not running, too slow or answers nonsense, everything falls back to the normal bot.
 Ollama runs at http://127.0.0.1:11434 ; we call it with Python's standard library (no extra package).
@@ -32,21 +27,33 @@ from .text_utils import normalize
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("CAR_ADVISOR_LLM", "atlas-chat")      # name given with "ollama create"
 TIMEOUT_UNDERSTAND = 40      # seconds
-TIMEOUT_REWRITE = 60
 
 # Words that show the user writes Darija in Latin letters
-DARIJA_WORDS = r"\b(bghit|bghina|chhal|ch7al|wach|3andi|3ndi|mlyon|mlyoun|melyoun|alf|tomobil|tonobil|nchri|" \
-               r"nchriha|mzyan|mzyana|chno|chnou|kifach|3lach|dyal|dyali|khoya|bzaf|walakin|daba|safi|" \
-               r"labas|salam|choukran|chokran|l9it|ghalya|rkhisa|fin|kayn|kayna|hodod|kima)\b"
+DARIJA_WORDS = r"\b(bghit|bghina|bghiti|baghi|baghya|chhal|chhall|ch7al|wach|wech|3andi|3ndi|3endi|mlyon|mlyoun|melyoun|alf|tomobil|" \
+               r"tomobilat|tonobil|nchri|nchriha|nakhod|nakhodha|nbi3|mzyan|mzyana|chno|chnou|chnu|ach|kifach|3lach|dyal|dyali|" \
+               r"khoya|khouya|sahbi|bzaf|walakin|daba|safi|wakha|labas|salam|slm|choukran|chokran|l9it|ghalya|ghali|rkhisa|rkhissa|" \
+               r"rkhas|fin|fina|ina|kayn|kayna|hodod|kima|wla|ola|wela|chkoun|hsen|hssen|ahsan|taman|nta|ana|smiti|walo|chwiya|" \
+               r"tswa|katswa|katn9ss|katkhser|nsewwel|l3ayla|lmdina|iyeh|bslama|mrhba|khayef|khayfa|lbayaa)\b"
+# 3, 7 and 9 used as letters inside a word ("m9ele9", "ch7al", "3likom") are Darija too ("208", "95k", "3mois" are not)
+DARIJA_DIGIT = r"\b(?!\d+(?:mois|ans|places|portes|jours|eme))(?:[a-z]+[379]+[a-z]+\w*|[379][a-z]{3,}\w*)\b"
+FRENCH_WORDS = r"\b(je|tu|il|elle|vous|nous|une?|les?|des|du|est|et|ou|pour|avec|dans|sur|quel(le)?s?|combien|bonjour|bonsoir|" \
+               r"merci|voiture|acheter|vendre|prix|cher|chere|bon|bonne|vaut|veux|cherche|mon|ma|mes|moi|oui|non|pas|quoi|qu)\b"
 
 
 def detect_language(text: str) -> str:
     """'darija_ar' (Arabic script), 'darija' (Latin letters) or 'fr'."""
     if re.search(r"[\u0600-\u06ff]", text):
         return "darija_ar"
-    if len(re.findall(DARIJA_WORDS, normalize(text))) >= 1:
-        return "darija"
-    return "fr"
+    t = normalize(text)
+    return "darija" if re.search(DARIJA_WORDS, t) or re.search(DARIJA_DIGIT, t) else "fr"
+
+
+def reply_language(text: str, previous: str = "fr") -> str:
+    """Language of the answer. A neutral message ("2016", "120000 km", "golf 7") keeps the language of the conversation."""
+    found = detect_language(text)
+    if found == "fr" and not re.search(FRENCH_WORDS, normalize(text)):
+        return previous
+    return found
 
 
 class LocalLLM:
@@ -106,48 +113,3 @@ class LocalLLM:
             return data if isinstance(data, dict) else None
         except Exception:                       # timeout, bad JSON, Ollama stopped... -> no help
             return None
-
-    # ------------------------------------------------------------------ job 2: rewrite in Darija
-    def rewrite(self, answer_fr: str, user_text: str, language: str):
-        """Rewrite our French answer in Darija. Returns None if the result breaks the guardrail."""
-        script = "Arabic letters" if language == "darija_ar" else "Latin letters (like 'bghit', 'chhal', 'mzyan')"
-        system = (
-            "You are Moroccan Used Cars AI, a friendly Moroccan used-car advisor. Rewrite the ANSWER below in "
-            f"Moroccan Darija written in {script}. Keep it short and natural. "
-            "Keep EXACTLY the same numbers, prices (DH), years, percentages and car names. "
-            "Do not add any new number, price, or advice. Keep the recommendation word "
-            "(Acheter / Négocier / Ne pas acheter) unchanged.")
-        facts = re.sub(r"\n\n\s*\*Ceci est un conseil.*$", "", answer_fr, flags=re.S)      # the disclaimer is added back by us
-        try:
-            out = self._chat([{"role": "system", "content": system},
-                              {"role": "user", "content": f"USER MESSAGE: {user_text}\n\nANSWER:\n{facts}"}],
-                             TIMEOUT_REWRITE, max_tokens=320)
-        except Exception:
-            return None
-        return out if numbers_preserved(facts, out) else None
-
-
-def _numbers(text: str) -> set:
-    """All numbers in a text, '150 000' and '150000' counted the same, small numbers ignored."""
-    text = re.sub(r"(\d)[\s\u202f\u00a0.](?=\d{3}\b)", r"\1", text)
-    return {n for n in re.findall(r"\d+", text) if int(n) >= 100}
-
-
-DECISIONS = ("ne pas acheter", "negocier", "acheter")
-
-
-def _decision(text: str):
-    t = normalize(text)
-    return next((d for d in DECISIONS if f"recommandation : {d}" in t or f"recommandation: {d}" in t), None)
-
-
-def numbers_preserved(source: str, rewritten: str) -> bool:
-    """GUARDRAIL: the rewritten text may not contain a number that is not in the source,
-    it must keep the main numbers (at least the 2 first prices) and the same recommendation."""
-    src, out = _numbers(source), _numbers(rewritten)
-    if not out <= src:                     # a new number appeared -> the LLM invented something
-        return False
-    if _decision(source) and _decision(source) != _decision(rewritten):
-        return False                       # "Négocier" must not become "Acheter"
-    main = [n for n in re.findall(r"\d+", re.sub(r"(\d)[\s\u202f\u00a0.](?=\d{3}\b)", r"\1", source)) if int(n) >= 1000][:2]
-    return all(n in out for n in main)

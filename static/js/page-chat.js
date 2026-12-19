@@ -149,6 +149,7 @@ function renderBot(msg, animate = true) {
   row.append(el("span", "msg-avatar", icon("bot")));
   const body = el("div", "msg-body");
   const bubble = el("div", "bubble rich", renderMarkdown(msg.text));   // renderMarkdown escapes HTML first
+  if (msg.lang === "darija_ar") { bubble.dir = "rtl"; bubble.lang = "ary"; }       // Arabic script: right to left
   body.append(bubble);
   if (msg.intent) {
     const pct = Math.round((msg.confidence || 0) * 100);
@@ -164,9 +165,9 @@ function renderBot(msg, animate = true) {
     e.title = "Détecteur d'émotions (lexique français, darija et arabe) : le bot adapte son ton";
     body.append(e);
   }
-  // Second chip when the local LLM (Atlas-Chat via Ollama) helped: understood and/or rewrote in Darija
-  if (msg.llm && (msg.llm.understand || msg.llm.rewrite)) {
-    const jobs = [msg.llm.understand && "compréhension", msg.llm.rewrite && "réponse en darija"].filter(Boolean).join(" + ");
+  // Second chip when the optional local LLM (Atlas-Chat via Ollama) helped to understand the message
+  if (msg.llm?.understand) {
+    const jobs = "compréhension";
     const secs = msg.llm.ms ? ` · ${Math.max(1, Math.round(msg.llm.ms / 1000))} s` : "";
     const chip = el("span", "nlu-chip nlu-chip-llm",
       `${icon("sparkles")}<span>LLM local Atlas-Chat : ${escapeHtml(jobs)}${secs}</span>`);
@@ -184,6 +185,7 @@ function renderUser(text, animate = true) {
   const body = el("div", "msg-body");
   const bubble = el("div", "bubble");
   bubble.textContent = text;
+  bubble.dir = "auto";                              // a message in Arabic script is shown right to left
   body.append(bubble);
   row.append(body);
   log.append(row);
@@ -212,8 +214,6 @@ function renderError(message, onRetry) {
 /** Three animated dots while the bot "thinks". */
 function renderTyping() {
   const row = el("div", "msg msg-bot typing enter");
-  // with the local LLM on, an answer can take ~45 s: say so, so the user knows it is working
-  if (document.getElementById("llm-toggle")?.checked) row.dataset.llm = "Atlas-Chat rédige en darija… (environ 45 s)";
   row.append(el("span", "msg-avatar", icon("bot")));
   const body = el("div", "msg-body");
   body.append(el("div", "bubble",
@@ -290,14 +290,14 @@ async function ask(text) {
   const t0 = performance.now();
   try {
     const data = await api("/api/chat", { method: "POST",
-      body: { message: text, session_id: state.sessionId, darija_llm: !!document.getElementById("llm-toggle")?.checked } });
+      body: { message: text, session_id: state.sessionId, darija: !!document.getElementById("darija-toggle")?.checked } });
     const wait = MIN_TYPING_MS - (performance.now() - t0);
     if (wait > 0) await new Promise((r) => setTimeout(r, wait));
     if (myGen !== generation) return;               // the user started a new conversation meanwhile
     typing.remove();
     state.sessionId = data.session_id;
     const msg = { role: "bot", text: data.reply, intent: data.intent, confidence: data.confidence, llm: data.llm,
-                  emotion: data.emotion };
+                  emotion: data.emotion, lang: data.reply_language };
     withAutoScroll(() => renderBot(msg), true);
     state.messages.push(msg);
     updateSidebar(data);
@@ -501,14 +501,8 @@ if (preset && !isDemo) {
 
 
 /* ==========================================================================
-   Optional local LLM (Atlas-Chat via Ollama): the switch is enabled only if the server sees it.
+   "Réponses en darija" switch (on by default; the choice is kept for the visit)
    ========================================================================== */
-const llmToggle = document.getElementById("llm-toggle");
-const llmHint = document.getElementById("llm-hint");
-llmToggle.checked = sessionStorage.getItem("carAdvisor.llm") === "1";
-llmToggle.addEventListener("change", () => sessionStorage.setItem("carAdvisor.llm", llmToggle.checked ? "1" : "0"));
-api("/api/llm-status").then((st) => {
-  llmToggle.disabled = !st.available;
-  llmHint.textContent = st.available ? "(IA locale, ~45 s)" : "(IA locale indisponible)";
-  if (!st.available) llmToggle.checked = false;
-}).catch(() => {});
+const darijaToggle = document.getElementById("darija-toggle");
+darijaToggle.checked = sessionStorage.getItem("carAdvisor.darija") !== "0";
+darijaToggle.addEventListener("change", () => sessionStorage.setItem("carAdvisor.darija", darijaToggle.checked ? "1" : "0"));

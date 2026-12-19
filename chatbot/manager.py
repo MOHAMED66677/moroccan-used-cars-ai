@@ -18,10 +18,11 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from . import templates as T
+from .darija import voice
 from .emotions import adapt, detect_emotion, detect_name
 from .entities import Catalog, extract, extract_cars
 from .intents import IntentClassifier
-from .llm import LocalLLM, detect_language
+from .llm import LocalLLM, detect_language, reply_language
 from .text_utils import normalize
 from .tools import CarTools
 
@@ -52,6 +53,7 @@ class Session:
     expecting: str = None             # the detail the bot just asked for
     asked: set = field(default_factory=set)   # optional details already asked (never ask twice)
     history: list = field(default_factory=list)
+    lang: str = "fr"                  # language of the answers: 'fr', 'darija' (Latin letters) or 'darija_ar'
     mood: dict = field(default_factory=dict)  # emotional memory: name, frustration count, tips given...
 
     def clear(self):
@@ -79,8 +81,8 @@ class ConversationManager:
             self.sessions[session_id] = Session(id=session_id)
         return self.sessions[session_id]
 
-    def handle(self, message: str, session_id=None, darija_llm: bool = False) -> dict:
-        """darija_llm=True: if the user writes Darija, rewrite the answer in Darija with the local LLM (slow)."""
+    def handle(self, message: str, session_id=None, darija: bool = False) -> dict:
+        """darija=True: answer in Darija when the user writes Darija (sentences of chatbot/darija.py)."""
         s = self.get_session(session_id)
         emotion = detect_emotion(message)              # how does the user feel? (chatbot/emotions.py)
         name = detect_name(message)
@@ -90,7 +92,9 @@ class ConversationManager:
         intent, conf = self.classifier.predict(message)
         ents = extract(message, self.catalog, known_brand=s.slots.get("brand"))
         language = detect_language(message)
-        llm_info = {"available": self.use_llm and self.llm.available(), "understand": False, "rewrite": False}
+        s.lang = reply_language(message, s.lang) if darija else "fr"
+        V = voice(s.lang)
+        llm_info = {"available": self.use_llm and self.llm.available(), "understand": False}
 
         # (optional) LLM job 1: our classifier is unsure and found nothing useful -> ask the LLM
         nothing_found = not (ents.brand or ents.model or ents.year or ents.price or ents.mileage_km
@@ -108,29 +112,21 @@ class ConversationManager:
 
         # Emotional intelligence: acknowledge the feeling, adapt the help, never change the facts
         s.mood["unknown_streak"] = s.mood.get("unknown_streak", 0) + 1 if s.mood["unknown_now"] else 0
-        reply = adapt(reply, emotion, s.mood, language, intent, result_type, result, T.DISCLAIMER,
-                      T.CAPABILITIES, pending=self._reminder(s) if s.mood["unknown_now"] else "")
+        reply = adapt(reply, emotion, s.mood, s.lang if darija else language, intent, result_type, result, V.DISCLAIMER,
+                      V.CAPABILITIES, texts=V.EQ, pending=self._reminder(s) if s.mood["unknown_now"] else "")
 
-        # (optional) LLM job 2: the user writes Darija -> rewrite our French answer in Darija.
-        # The guardrail inside rewrite() refuses any answer whose numbers differ from ours.
-        if llm_info["available"] and darija_llm and language != "fr":
-            disclaimer = "\n\n" + T.DISCLAIMER if T.DISCLAIMER in reply else ""
-            darija = self.llm.rewrite(reply, message, language)
-            if darija:
-                reply = darija + disclaimer
-                llm_info["rewrite"] = True
-            llm_info["ms"] = (llm_info.get("ms") or 0) + (self.llm.last_ms or 0)
         s.history[-1]["bot"] = reply
         # display names for the website ("GOLF 7" -> "Golf 7"); the raw names stay in the session
         slots = {k: (T.display_name(v) if k in ("brand", "model", "brand_pref") and isinstance(v, str) else v)
                  for k, v in s.slots.items() if not k.startswith("compare_")}
         return {"session_id": s.id, "reply": reply, "intent": intent, "confidence": round(conf, 2),
                 "entities": ents.found(), "goal": s.goal, "slots": slots,
-                "language": language, "llm": llm_info, "emotion": emotion.to_dict(),
+                "language": language, "reply_language": s.lang, "llm": llm_info, "emotion": emotion.to_dict(),
                 "result": result, "result_type": result_type}
 
     # ------------------------------------------------------------------------------------------
     def _respond(self, s: Session, message, intent, conf, ents):
+        T = voice(s.lang)                              # French or Darija sentences: same functions, same numbers
         if ents.reset:
             s.clear()
             return T.RESET, None, None
@@ -145,7 +141,7 @@ class ConversationManager:
             s.expecting = None
             question = self._next_question(s)
             if question:
-                return "D'accord, sans préférence de marque  " + question, None, None
+                return T.NO_BRAND + question, None, None
             r = self.tools.cars_in_budget(s.slots["budget"], fuel=s.slots.get("fuel"), gearbox=s.slots.get("gearbox"),
                                           usage=s.slots.get("usage"))
             return T.budget(r), r, "budget"
@@ -209,7 +205,7 @@ class ConversationManager:
         if question:
             # the user gave a detail but not the one we asked for -> confirm we saved it
             if changed and asked_before and s.expecting == asked_before:
-                question = "Noté  " + question
+                question = T.NOTED + question
             return question, None, None
 
         # ---- 5. call the tool ----
@@ -242,6 +238,7 @@ class ConversationManager:
         """Compare two cars. Sources of the two cars, in order:
         the message itself ("Logan wla Sandero ?"), the first car given earlier ("compare_a"),
         or the car we were already talking about ("et par rapport à une Sandero ?")."""
+        T = voice(s.lang)
         waiting = s.goal == "compare_cars" and s.expecting in ("car2", "compare")
         if waiting and intent in TASKS and intent != "compare_cars" and conf >= 0.75:
             s.goal, s.expecting = None, None              # clear change of topic: leave the comparison
@@ -274,7 +271,7 @@ class ConversationManager:
                       if m.lower() != T.display_name(cars[0]["model"]).lower()][:3]
             return T.QUESTIONS["car2"].format(car=T.car_label(cars[0]), examples=", ".join(others) + "…"), None, None
         if waiting:                                       # still no car: ask again (with a reminder of the format)
-            return "Je n'ai pas reconnu de voiture. " + T.QUESTIONS["compare"], None, None
+            return T.NO_CAR + T.QUESTIONS["compare"], None, None
         s.expecting = "compare"
         return T.QUESTIONS["compare"], None, None
 
@@ -352,15 +349,16 @@ class ConversationManager:
         for slot in REQUIRED[s.goal]:
             if not sl.get(slot):
                 s.expecting = slot
-                return self._question(slot, sl)
+                return self._question(slot, s)
         for slot in OPTIONAL_ASK_ONCE[s.goal]:
             if not sl.get(slot) and slot not in s.asked:
                 s.asked.add(slot)
                 s.expecting = slot
-                return self._question(slot, sl)
+                return self._question(slot, s)
         return None
 
-    def _question(self, slot, sl):
+    def _question(self, slot, s):
+        T, sl = voice(s.lang), s.slots
         if slot == "model":
             ex = ", ".join(self.catalog.popular_models(sl["brand"], 4)) + "…"
             return T.QUESTIONS["model"].format(brand=T.display_name(sl["brand"]), examples=ex)
@@ -371,5 +369,5 @@ class ConversationManager:
     def _reminder(self, s: Session) -> str:
         """After a greeting/thanks in the middle of a task, repeat the pending question."""
         if s.expecting and s.goal:
-            return "\n\n" + self._question(s.expecting, s.slots)
+            return "\n\n" + self._question(s.expecting, s)
         return ""

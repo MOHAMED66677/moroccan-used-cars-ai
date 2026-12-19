@@ -70,7 +70,7 @@ def page_about():
 class ChatIn(BaseModel):
     message: str = Field(..., min_length=1, max_length=500)
     session_id: Optional[str] = None
-    darija_llm: bool = False        # rewrite Darija answers with the local LLM (Atlas-Chat via Ollama)
+    darija: bool = True             # answer in Darija when the user writes Darija (chatbot/darija.py)
 
 
 class CarIn(BaseModel):
@@ -111,7 +111,7 @@ def health():
 
 @app.post("/api/chat")
 def chat(body: ChatIn):
-    return bot.handle(body.message, body.session_id, darija_llm=body.darija_llm)
+    return bot.handle(body.message, body.session_id, darija=body.darija)
 
 
 @app.get("/api/llm-status")

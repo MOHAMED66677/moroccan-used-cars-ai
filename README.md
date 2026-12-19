@@ -6,8 +6,7 @@ qui comprend le français, la darija (lettres latines) et l'arabe. Projet étudi
 **Essayer en ligne : https://mohamed66677.github.io/moroccan-used-cars-ai/**
 
 La version en ligne n'a pas de serveur : le même chatbot Python tourne dans le navigateur du visiteur
-(Pyodide, dossier `web/`). Le premier chargement prend une dizaine de secondes. La réécriture en darija par Ollama
-n'y est pas disponible.
+(Pyodide, dossier `web/`). Le premier chargement prend une dizaine de secondes. 
 
 ## Lancer le site sur son ordinateur
 
@@ -34,11 +33,12 @@ Les phrases de test ont été écrites par l'équipe : ce n'est pas une évaluat
 - `car_price.py`, `models/` : modèle de prix
 - `chatbot/` : intentions, entités, émotions, conversation, outils
 - `notebooks/` : nettoyage, modèles, chatbot
-- `train_intents.py`, `train_emotions.py`, `test_chatbot.py` : entraînement et tests
+- `train_intents.py`, `train_emotions.py`, `test_chatbot.py`, `test_darija.py` : entraînement et tests
 - `web/` : version en ligne (`python web/build.py` la construit, `python web/test_site.py` la teste)
 - `blender/grand_taxi.py` : modèle 3D du grand taxi
 
-La réécriture des réponses en darija par un modèle local (Ollama) est optionnelle.
+Le chatbot répond dans la langue du visiteur : français, darija en lettres latines ou en lettres arabes.
+Les phrases en darija sont écrites à la main (`chatbot/darija.py`) : aucun modèle de langage ne peut changer un prix.
 
 ## Crédits
 

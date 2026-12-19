@@ -1,0 +1,57 @@
+text,intent
+"salam alaykoum, kidayrin ?",greeting
+bonjour le conseiller auto,greeting
+wa salam,greeting
+"bonsoir, j'ai besoin d'un conseil",greeting
+ahlan sahbi,greeting
+merci mille fois,thanks
+lah ybarek fik khoya,thanks
+"super, merci pour tout",thanks
+choukran 3la lmousa3ada,thanks
+"merci, c'est noté",thanks
+qu'est-ce qui fait monter le prix ?,explain_factors
+3lach lkilometrage mohim ?,explain_factors
+comment ton IA estime le prix ?,explain_factors
+la couleur change le prix ?,explain_factors
+chno li kaynaqess taman ?,explain_factors
+chno akhbar l9raya ?,unknown
+donne moi une recette de couscous,unknown
+je veux apprendre l'anglais,unknown
+chkoun l president dyal france ?,unknown
+joue de la musique,unknown
+"j'ai 90 000 dh, je prends quoi ?",budget_search
+"3andi 7 mlyon, chno nchri ?",budget_search
+"je veux une citadine pas chère, budget 60k",budget_search
+bghit tomobil familiale b 15 mlyon,budget_search
+propose une voiture fiable pour 110000 dh,budget_search
+"Dacia Logan 2017, 140000 km, 90000 dh, j'achète ?",evaluate_listing
+wach golf 7 2015 b 16 mlyon ghalya ?,evaluate_listing
+"le gars veut 200 000 dh pour un tucson 2018, ça vaut le coup ?",evaluate_listing
+"l9it clio 4 2018 b 95 alf, nchriha ?",evaluate_listing
+"Peugeot 208 2020 à 150k, bon plan ?",evaluate_listing
+combien je peux vendre ma polo 2012 ?,predict_price
+chhal tswa duster 2019 ?,predict_price
+valeur actuelle d'une Kia Picanto 2016 ?,predict_price
+b ch7al nbi3 megane 2014 dyali ?,predict_price
+quel prix pour une Audi A4 2015 ?,predict_price
+سلام عليكم، لاباس؟,greeting
+الله يرحم الوالدين، شكرا,thanks
+علاش هاد الطوموبيل غالية هكا؟,explain_factors
+شنو الجو غدا فالرباط؟,unknown
+عندي 9 مليون، شنو تنصحني؟,budget_search
+لقيت داستر 2019 ب 14 مليون، واش نشريها؟,evaluate_listing
+شحال تسوى بيكانتو 2017؟,predict_price
+"entre une Duster et une Tucson, tu prends laquelle ?",compare_cars
+"golf 7 ola passat, chno t9tare7 ?",compare_cars
+polo ou ibiza 2017 ?,compare_cars
+واش نشري كليو ولا لوغان؟,compare_cars
+la Clio perd combien chaque année ?,depreciation
+wach duster katkhser f taman ?,depreciation
+ma Logan vaudra quoi dans trois ans ?,depreciation
+شحال كتخسر غولف فالعام؟,depreciation
+dans quelle ville la Logan coûte le moins ?,best_city
+fin nchri picanto b rkhis ?,best_city
+tucson rkhissa f marrakech wla casa ?,best_city
+فين نشري داستر رخيصة؟,best_city
+bghit tomobil l drari b 12 mlyon,budget_search
+"une petite voiture pour la ville, 70 000 dh",budget_search

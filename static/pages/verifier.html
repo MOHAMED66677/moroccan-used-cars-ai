@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vérifier une annonce — Moroccan Used Cars AI</title>
+  <meta name="description" content="Entrez les détails d'une annonce de voiture d'occasion : notre modèle estime le juste prix et vous dit s'il faut acheter, négocier ou passer votre chemin.">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo/logo-a-soleil.svg">
+  <link rel="preload" href="/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("muc-theme") || "dark";</script>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/page-verifier.css">
+  <!-- "three" -> local copy (this page shows a small 3D car) -->
+  <script type="importmap">{ "imports": { "three": "/static/vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header id="site-nav"></header>
+
+  <main id="main">
+    <section class="section vf-section">
+      <div class="container">
+
+        <!-- ===== Page header ===== -->
+        <header class="vf-head">
+          <p class="eyebrow"><i data-icon="gauge"></i> Estimation instantanée</p>
+          <h1>Vérifier une annonce</h1>
+          <p class="lead">Entrez les détails de l'annonce : notre modèle estime le juste prix et vous dit s'il faut acheter, négocier ou passer votre chemin.</p>
+        </header>
+
+        <div class="vf-layout">
+
+          <!-- ===== LEFT: the form ===== -->
+          <div class="card vf-form-card">
+            <!-- Quick examples: one click fills the form -->
+            <div class="vf-examples">
+              <p class="vf-examples-title" id="examples-title"><i data-icon="sparkles"></i> Exemples rapides</p>
+              <div class="vf-chips" role="group" aria-labelledby="examples-title">
+                <button type="button" class="vf-chip" data-example="0">Dacia Logan 2018 · 120 000 km · 95 000 DH</button>
+                <button type="button" class="vf-chip" data-example="1">Volkswagen Golf 7 2016 · 180 000 km · 150 000 DH</button>
+                <button type="button" class="vf-chip" data-example="2">Peugeot 208 2019 · 90 000 km · 185 000 DH</button>
+              </div>
+            </div>
+
+            <!-- novalidate: we show our own French error messages next to each field -->
+            <form id="vf-form" class="vf-form" novalidate>
+              <h2 class="vf-form-title">La voiture</h2>
+
+              <div class="vf-grid">
+                <div class="field">
+                  <label for="f-brand">Marque <span class="vf-req" aria-hidden="true">*</span></label>
+                  <select id="f-brand" name="brand" class="select" required aria-describedby="e-brand">
+                    <option value="">Chargement…</option>
+                  </select>
+                  <p class="error" id="e-brand"></p>
+                </div>
+
+                <div class="field">
+                  <label for="f-model">Modèle <span class="vf-req" aria-hidden="true">*</span></label>
+                  <select id="f-model" name="model" class="select" required disabled aria-describedby="h-model e-model">
+                    <option value="">Choisissez d'abord la marque</option>
+                  </select>
+                  <p class="hint" id="h-model">Classés du plus courant au plus rare.</p>
+                  <p class="error" id="e-model"></p>
+                </div>
+
+                <div class="field">
+                  <label for="f-year">Année <span class="vf-req" aria-hidden="true">*</span></label>
+                  <select id="f-year" name="year" class="select" required aria-describedby="e-year"></select>
+                  <p class="error" id="e-year"></p>
+                </div>
+
+                <div class="field">
+                  <label for="f-km">Kilométrage <span class="vf-opt">(optionnel)</span></label>
+                  <div class="vf-affix">
+                    <input id="f-km" name="km" class="input" type="number" inputmode="numeric" min="0" max="1000000" step="1000"
+                           autocomplete="off" aria-describedby="h-km e-km">
+                    <span class="vf-suffix" aria-hidden="true">km</span>
+                  </div>
+                  <p class="hint" id="h-km">Laissez vide si inconnu : on utilisera le kilométrage habituel pour l'âge.</p>
+                  <p class="error" id="e-km"></p>
+                </div>
+              </div>
+
+              <fieldset class="vf-fieldset">
+                <legend>Carburant</legend>
+                <div class="segmented vf-seg-4">
+                  <input type="radio" id="fuel-d" name="fuel" value="Diesel" checked><label for="fuel-d">Diesel</label>
+                  <input type="radio" id="fuel-p" name="fuel" value="Petrol"><label for="fuel-p">Essence</label>
+                  <input type="radio" id="fuel-h" name="fuel" value="Hybrid"><label for="fuel-h">Hybride</label>
+                  <input type="radio" id="fuel-e" name="fuel" value="Electric"><label for="fuel-e">Électrique</label>
+                </div>
+              </fieldset>
+
+              <fieldset class="vf-fieldset">
+                <legend>Boîte de vitesses</legend>
+                <div class="segmented">
+                  <input type="radio" id="gb-m" name="gearbox" value="Manual" checked><label for="gb-m">Manuelle</label>
+                  <input type="radio" id="gb-a" name="gearbox" value="Automatic"><label for="gb-a">Automatique</label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="f-city">Ville <span class="vf-opt">(optionnel)</span></label>
+                <select id="f-city" name="city" class="select">
+                  <option value="">Non précisée</option>
+                </select>
+              </div>
+
+              <h2 class="vf-form-title">L'annonce</h2>
+              <div class="field vf-price-field">
+                <label for="f-price">Prix demandé <span class="vf-req" aria-hidden="true">*</span></label>
+                <div class="vf-affix">
+                  <input id="f-price" name="price" class="input vf-input-big" type="number" inputmode="numeric" min="1001" step="500"
+                         required autocomplete="off" aria-describedby="h-price e-price">
+                  <span class="vf-suffix" aria-hidden="true">DH</span>
+                </div>
+                <p class="hint" id="h-price">Le prix affiché par le vendeur, en dirhams.</p>
+                <p class="error" id="e-price"></p>
+              </div>
+
+              <p class="muted vf-req-note"><span aria-hidden="true">*</span> Champ obligatoire</p>
+
+              <div class="vf-actions">
+                <button type="submit" id="vf-submit" class="btn btn-primary vf-submit">
+                  <span class="vf-btn-label"><i data-icon="gauge"></i> Analyser l'annonce</span>
+                </button>
+                <button type="button" id="vf-reset" class="btn btn-ghost"><i data-icon="refresh"></i> Réinitialiser</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- ===== RIGHT: the result ===== -->
+          <aside class="card vf-result-card" id="vf-result" aria-labelledby="result-title" tabindex="-1">
+            <h2 class="sr-only" id="result-title">Résultat de l'analyse</h2>
+            <!-- compact 3D car: its glow takes the colour of the verdict -->
+            <div class="vf-stage">
+              <div id="vf-car" class="scene3d vf-car" aria-hidden="true"></div>
+            </div>
+            <!-- this part changes: empty state / loading / result / error -->
+            <div id="vf-output" aria-live="polite">
+              <div class="vf-empty">
+                <h3>Votre verdict apparaîtra ici</h3>
+                <p>Remplissez le formulaire (ou choisissez un exemple). Notre modèle XGBoost, entraîné sur ~73 000 annonces marocaines, compare le prix demandé au juste prix d'une voiture comparable.</p>
+                <ul class="vf-legend-mini">
+                  <li><span class="badge badge-good"><i data-icon="check-circle"></i> Acheter</span></li>
+                  <li><span class="badge badge-warn"><i data-icon="handshake"></i> Négocier</span></li>
+                  <li><span class="badge badge-bad"><i data-icon="ban"></i> Ne pas acheter</span></li>
+                </ul>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/static/js/common.js"></script>
+  <script type="module" src="/static/js/page-verifier.js"></script>
+</body>
+</html>

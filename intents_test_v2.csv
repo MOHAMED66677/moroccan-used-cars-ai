@@ -1,0 +1,101 @@
+text,intent
+slm cv,greeting
+salam 3likom a khouti,greeting
+"bonjour, vous êtes un robot ?",greeting
+ahlan bik,greeting
+السلام عليكم ورحمة الله,greeting
+coucou toi,greeting
+saba7 nour,greeting
+hey salut ça roule,greeting
+salam khay labas 3lik,greeting
+مساء الخير,greeting
+merci khoya allah yhfdek,thanks
+tbarkallah 3lik choukran,thanks
+mrc bcp,thanks
+"trop gentil, merci à toi",thanks
+baraka allahou fik,thanks
+merci t'es le meilleur,thanks
+الله يعطيك الصحة,thanks
+shukran bzzaf,thanks
+nickel merci pour l'info,thanks
+yatik saha,thanks
+pourquoi une automatique coûte plus cher ?,explain_factors
+wach lmazot kaybdl taman ?,explain_factors
+comment tu fais pour calculer le prix ?,explain_factors
+3lach tomobil l9dima rkhissa ?,explain_factors
+le nombre de propriétaires compte ?,explain_factors
+ton modèle se trompe de combien ?,explain_factors
+واش الكيلومترات كتأثر على الثمن؟,explain_factors
+quels critères tu utilises ?,explain_factors
+wach lmdina katbdl f taman ?,explain_factors
+c'est quoi xgboost ?,explain_factors
+tu connais un bon restaurant à marrakech ?,unknown
+chkoun rbe7 lmatch lbare7 ?,unknown
+tu peux m'écrire une chanson ?,unknown
+fin kayn chi pharmacie de garde ?,unknown
+combien coûte un iphone 15 ?,unknown
+شحال الساعة دابا؟,unknown
+résous cet exercice de physique,unknown
+bghit nkri chi appartement f rabat,unknown
+quel temps fait il demain,unknown
+raconte une blague,unknown
+3andi 11 mlyon chno tnsa7ni,budget_search
+"j'ai 75k dh, quelle voiture ?",budget_search
+voiture correcte pour moins de 60000 dh ?,budget_search
+bghit chi tomobil mzyana ma tfoutch 9 mlyon,budget_search
+"budget max 130 000, tu proposes quoi",budget_search
+عندي 7 مليون بغيت طوموبيل,budget_search
+je cherche une diesel pas trop chère vers 90k,budget_search
+chno nchri b 50 alf derham ?,budget_search
+"une auto pour ma femme, 100 000 dh max",budget_search
+quelles voitures pour 8 millions de centimes ?,budget_search
+golf 6 2011 a 95000 dh 210000 km c'est ok ?,evaluate_listing
+l9it tucson 2017 b 19 mlyon wach m3a9oula,evaluate_listing
+"on me propose une 208 de 2019 à 135k, j'y vais ?",evaluate_listing
+picanto 2016 b 6 mlyon w 80 alf km wach nchriha,evaluate_listing
+لقيت بولو 2015 ب 10 مليون واش مزيانة؟,evaluate_listing
+"le vendeur demande 70 000 pour sa logan 2014, trop ?",evaluate_listing
+clio 2019 diesel 160000 km prix 120000 dh avis ?,evaluate_listing
+wach 23 mlyon f duster 2021 ghalya ?,evaluate_listing
+annonce: accent 2018 92000 dh bon deal ou pas,evaluate_listing
+kayna sandero 2020 b 11 mlyon nakhodha ?,evaluate_listing
+je veux savoir le prix de ma kangoo 2013,predict_price
+b ch7al nbi3 golf 7 dyali 2017 ?,predict_price
+estimation pour une seat ibiza 2016,predict_price
+chhal kadiir tucson 2018 f soug ?,predict_price
+ma voiture c'est une c3 de 2015 elle vaut quoi,predict_price
+شحال تجيب ميغان 2016؟,predict_price
+prix du marché d'une yaris 2020 ?,predict_price
+taman dyal i10 2019 ?,predict_price
+à combien revendre mon partner 2012 ?,predict_price
+cote argus d'une 308 de 2018,predict_price
+"208 ou clio, laquelle est mieux ?",compare_cars
+picanto ola i10 chkoun fihom ahsan,compare_cars
+entre tucson et sportage je choisis quoi ?,compare_cars
+golf 7 vs megane 4 2017,compare_cars
+بيكانطو ولا i10 شنو تنصحني؟,compare_cars
+c3 ou 208 pour un jeune conducteur ?,compare_cars
+"logan ou dokker, c'est quoi la différence ?",compare_cars
+polo wla clio 2016 chno ahsan,compare_cars
+compare moi accent et elantra,compare_cars
+qui est meilleure la duster ou la captur ?,compare_cars
+est-ce que la tucson perd vite sa valeur ?,depreciation
+chhal ghatkhser picanto dyali f 5 snin ?,depreciation
+taux de dépréciation d'une golf 7,depreciation
+wach clio katb9a f taman dyalha ?,depreciation
+combien vaudra ma 208 2020 en 2027 ?,depreciation
+شحال كتنقص بولو كل عام؟,depreciation
+la sandero garde bien sa valeur à la revente ?,depreciation
+quelle voiture perd le moins de valeur ?,depreciation
+kat9ss bzaf duster f taman mn ba3d ?,depreciation
+perte de valeur annuelle d'une accent ?,depreciation
+fin rkhassa golf 7 f lmghrib ?,best_city
+dans quelle ville trouver une clio pas chère ?,best_city
+logan rkhissa f agadir wla f fes ?,best_city
+où les voitures sont les moins chères au maroc ?,best_city
+فين نلقى بيكانطو رخيصة؟,best_city
+quelle ville a le plus d'annonces de tucson ?,best_city
+ina blassa fiha duster b taman mzyan ?,best_city
+c'est moins cher d'acheter à tanger ?,best_city
+fin nl9a 208 rkhissa,best_city
+meilleure ville pour une golf 6 d'occasion,best_city

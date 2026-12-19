@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <title>Conseiller IA — Moroccan Used Cars AI</title>
+  <meta name="description" content="Discutez avec notre conseiller IA 100 % local : estimation du prix, vérification d'une annonce, idées de voitures selon votre budget. Comprend le français et la darija.">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="icon" type="image/svg+xml" href="/static/img/logo/logo-a-soleil.svg">
+  <link rel="preload" href="/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("muc-theme") || "dark";</script>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/page-chat.css">
+  <!-- "three" -> local copy (used by the small 3D car in the sidebar) -->
+  <script type="importmap">{ "imports": { "three": "/static/vendor/three/three.module.js" } }</script>
+</head>
+<body class="page-chat">
+  <a class="skip-link" href="#chat-input">Aller à la zone de saisie</a>
+  <header id="site-nav"></header>
+
+  <main id="main" class="chat-app">
+    <!-- ================= Main column: header + messages + input ================= -->
+    <section class="chat-main" aria-labelledby="chat-title">
+      <div class="chat-header">
+        <div class="chat-id">
+          <span class="chat-avatar" aria-hidden="true"><i data-icon="bot"></i></span>
+          <div>
+            <h1 id="chat-title" class="chat-title">Conseiller IA</h1>
+            <p class="chat-status"><span class="status-dot" aria-hidden="true"></span>En ligne · 100 % local</p>
+          </div>
+        </div>
+        <div class="chat-actions">
+          <!-- NLU toggle: shows/hides the "intention · confiance" chips -->
+          <label class="nlu-switch" title="Montrer ce que le classifieur d'intentions a compris">
+            <input type="checkbox" id="nlu-toggle" role="switch" checked>
+            <span class="nlu-track" aria-hidden="true"><span class="nlu-thumb"></span></span>
+            <span class="nlu-label">Afficher l'analyse IA</span>
+          </label>
+          <!-- Darija LLM toggle: rewrite Darija answers with the local LLM (Atlas-Chat in Ollama) -->
+          <label class="nlu-switch llm-switch" id="llm-switch" title="Réécrire les réponses en darija avec le modèle de langage local Atlas-Chat (Ollama). Plus lent : environ 45 secondes par réponse.">
+            <input type="checkbox" id="llm-toggle" role="switch" disabled>
+            <span class="nlu-track" aria-hidden="true"><span class="nlu-thumb"></span></span>
+            <span class="nlu-label">Réponses en darija <span class="llm-hint" id="llm-hint">(IA locale indisponible)</span></span>
+          </label>
+          <button type="button" class="btn btn-ghost btn-sm icon-btn details-btn" id="details-btn" aria-controls="chat-side" aria-expanded="false">
+            <i data-icon="info"></i><span>Détails</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm icon-btn" id="reset-btn" aria-label="Nouvelle conversation" title="Nouvelle conversation">
+            <i data-icon="refresh"></i><span class="hide-xs">Nouvelle conversation</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Message list: the only scrolling area of the page -->
+      <div class="chat-scroll" id="chat-scroll">
+        <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation avec le conseiller"></div>
+        <button type="button" class="jump-btn" id="jump-btn" hidden aria-label="Aller au dernier message">
+          <i data-icon="arrow-right"></i>
+        </button>
+      </div>
+
+      <!-- Quick suggestions above the input (shown once the conversation has started) -->
+      <div class="suggest-strip" id="suggest-strip" hidden>
+        <div class="chips" id="strip-chips" role="group" aria-label="Suggestions"></div>
+      </div>
+
+      <form class="chat-input" id="chat-form" autocomplete="off">
+        <label for="chat-input" class="sr-only">Votre message</label>
+        <textarea id="chat-input" class="textarea" rows="1" maxlength="500"
+          placeholder="Ex. : Clio 4 2017, 120 000 km à 110 000 DH, bon prix ?" enterkeyhint="send"></textarea>
+        <button type="submit" class="btn btn-primary send-btn" id="send-btn" aria-label="Envoyer" disabled>
+          <i data-icon="send"></i>
+        </button>
+      </form>
+      <p class="input-hint muted"><kbd>Entrée</kbd> pour envoyer · <kbd>Maj</kbd>+<kbd>Entrée</kbd> pour aller à la ligne · <span id="char-count">0</span>/500</p>
+    </section>
+
+    <!-- ================= Sidebar (desktop) / bottom sheet (mobile) ================= -->
+    <div class="side-backdrop" id="side-backdrop" hidden></div>
+    <aside class="chat-side" id="chat-side" aria-label="Détails de la conversation">
+      <div class="side-sheet-head">
+        <strong>Détails</strong>
+        <button type="button" class="btn btn-ghost btn-sm icon-btn" id="side-close" aria-label="Fermer les détails"><i data-icon="x"></i></button>
+      </div>
+
+      <div class="side-card car-card">
+        <div class="car-stage" id="car-stage"></div>
+        <p class="verdict-line" id="verdict-line"><span class="badge badge-neutral"><i data-icon="gauge"></i>En attente d'une annonce</span></p>
+      </div>
+
+      <div class="side-card">
+        <h2 class="side-title"><i data-icon="brain"></i>Ce que j'ai compris</h2>
+        <p class="goal-line">Tâche : <span id="goal-label" class="goal-pill">Aucune pour l'instant</span></p>
+        <dl class="slots" id="slots"></dl>
+      </div>
+
+      <div class="side-card tip">
+        <h2 class="side-title"><i data-icon="sparkles"></i>Astuce</h2>
+        <p>Je comprends aussi la <strong>darija</strong> en lettres latines : « bghit tomobil b <strong>80 alf</strong> », « golf 7 b <strong>8 mlyon</strong> ».</p>
+      </div>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/static/js/common.js"></script>
+  <script type="module" src="/static/js/page-chat.js"></script>
+</body>
+</html>

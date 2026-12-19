@@ -1,0 +1,8 @@
+step,rows,removed
+Raw data,101896,0
+Drop exact duplicates,99091,2805
+Drop rows without price,74670,24421
+Drop broken rows (bad fuel / missing brand),74669,1
+Drop 'For Parts' and 'Damaged' cars,74550,119
+Keep prices 10k - 3M MAD,73743,807
+Remove price outliers per model,72782,961

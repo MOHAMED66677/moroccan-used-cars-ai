@@ -1,0 +1,14 @@
+{
+  "n_sentences": 1279,
+  "n_intents": 10,
+  "split_accuracy": 0.9219,
+  "cv_accuracy": 0.9078,
+  "cv_std": 0.0093,
+  "manual_accuracy": 1.0,
+  "manual_typo_accuracy": 0.9643,
+  "manual_n": 56,
+  "heldout_v2_accuracy": 0.96,
+  "heldout_v2_typo_accuracy": 0.87,
+  "heldout_v2_n": 100,
+  "words_only_cv_accuracy": 0.8765
+}

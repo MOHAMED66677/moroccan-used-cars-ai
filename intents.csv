@@ -1,0 +1,1318 @@
+text,intent,lang
+bonjour,greeting,fr
+salut,greeting,fr
+bonsoir,greeting,fr
+coucou,greeting,fr
+hello,greeting,fr
+hey,greeting,fr
+"bonjour, comment ça va ?",greeting,fr
+"salut, ça va ?",greeting,fr
+bonjour à toi,greeting,fr
+rebonjour,greeting,fr
+bonjour je suis nouveau ici,greeting,fr
+hello le bot,greeting,fr
+bonjour monsieur,greeting,fr
+"bonjour, tu es là ?",greeting,fr
+"salut, il y a quelqu'un ?",greeting,fr
+bonjour qui es-tu ?,greeting,fr
+"bonjour, tu peux m'aider ?",greeting,fr
+"salut, que peux-tu faire ?",greeting,fr
+bonjour conseiller,greeting,fr
+yo,greeting,fr
+bjr,greeting,fr
+slt,greeting,fr
+bonsoir à vous,greeting,fr
+salam,greeting,da
+slm,greeting,da
+salam alikoum,greeting,da
+salam 3alikom,greeting,da
+assalamu alaykum,greeting,da
+ahlan,greeting,da
+ahlan wa sahlan,greeting,da
+labas ?,greeting,da
+labas 3lik ?,greeting,da
+salam labas,greeting,da
+salam khoya,greeting,da
+salam a sahbi,greeting,da
+salam chno katdir ?,greeting,da
+mrhba,greeting,da
+"salam, wach kayn chi wahed ?",greeting,da
+ahlan khouya,greeting,da
+sbah lkhir,greeting,da
+msa lkhir,greeting,da
+"salam, chkoun nta ?",greeting,da
+salam kidayr,greeting,da
+cc,greeting,fr
+salam cv,greeting,mix
+salut chno t9der dir ?,greeting,mix
+السلام عليكم,greeting,ar
+سلام,greeting,ar
+سلام لاباس,greeting,ar
+سلام خويا,greeting,ar
+اهلا,greeting,ar
+مرحبا,greeting,ar
+صباح الخير,greeting,ar
+مسا الخير,greeting,ar
+سلام كيداير,greeting,ar
+لاباس عليك؟,greeting,ar
+سلام شكون نتا؟,greeting,ar
+السلام، واش كاين شي واحد؟,greeting,ar
+اهلا بيك,greeting,ar
+سلام عليكم خويا,greeting,ar
+سلام شنو كدير؟,greeting,ar
+slt,greeting,mix
+slt cv,greeting,mix
+bjr,greeting,mix
+bsr,greeting,mix
+salam cv,greeting,mix
+salam labas,greeting,mix
+salam 3lik,greeting,mix
+salamo 3alaykom,greeting,mix
+salamou alaykoum,greeting,mix
+salam a khay,greeting,mix
+salam a 3chiri,greeting,mix
+salam a lbot,greeting,mix
+ahla,greeting,mix
+mar7ba,greeting,mix
+marhba bik,greeting,mix
+sbah nour,greeting,mix
+sbah lkhir 3lik,greeting,mix
+msa nour,greeting,mix
+msa lkhir a khoya,greeting,mix
+bonjour bonjour,greeting,mix
+bonjour a tous,greeting,mix
+salut le conseiller,greeting,mix
+hello there,greeting,mix
+hi,greeting,mix
+bonsoir monsieur le bot,greeting,mix
+re,greeting,mix
+re salam,greeting,mix
+wesh,greeting,mix
+wach labas,greeting,mix
+kidayr,greeting,mix
+kidayra,greeting,mix
+ki dayr labas,greeting,mix
+labas 3likom,greeting,mix
+"salam, chi wahed hna ?",greeting,mix
+allo,greeting,mix
+allo kayn chi wahed,greeting,mix
+سلام,greeting,ar
+سلام لاباس,greeting,ar
+صباح الخير,greeting,ar
+مسا الخير,greeting,ar
+اهلا,greeting,ar
+مرحبا,greeting,ar
+سلام كيداير,greeting,ar
+السلام عليكم خويا,greeting,ar
+اهلا وسهلا,greeting,ar
+سلام عليكم لاباس عليك,greeting,ar
+merci,thanks,fr
+merci beaucoup,thanks,fr
+merci bien,thanks,fr
+mrc,thanks,fr
+merci pour ton aide,thanks,fr
+merci c'est très clair,thanks,fr
+super merci,thanks,fr
+"top, merci",thanks,fr
+parfait merci,thanks,fr
+génial merci beaucoup,thanks,fr
+je te remercie,thanks,fr
+merci infiniment,thanks,fr
+ok merci,thanks,fr
+d'accord merci,thanks,fr
+merci pour les conseils,thanks,fr
+c'est gentil merci,thanks,fr
+thanks,thanks,fr
+"merci, au revoir",thanks,fr
+merci beaucoup pour l'estimation,thanks,fr
+merci ça m'aide beaucoup,thanks,fr
+cool merci,thanks,fr
+nickel merci,thanks,fr
+merci bcp,thanks,fr
+au revoir,thanks,fr
+bye,thanks,fr
+à bientôt,thanks,fr
+"bonne journée, merci",thanks,fr
+choukran,thanks,da
+chokran,thanks,da
+chokran bzaf,thanks,da
+choukran bezzaf,thanks,da
+baraka lahu fik,thanks,da
+lah ykhalik,thanks,da
+lah yjazik bikhir,thanks,da
+tbarkellah 3lik,thanks,da
+choukran khoya,thanks,da
+mzyan choukran,thanks,da
+safi choukran,thanks,da
+bslama,thanks,da
+lah yhfdek,thanks,da
+chokran a sahbi,thanks,da
+merci bzaf,thanks,mix
+merci khoya,thanks,mix
+ok choukran,thanks,mix
+شكرا,thanks,ar
+شكرا بزاف,thanks,ar
+الله يخليك,thanks,ar
+بارك الله فيك,thanks,ar
+الله يجازيك بخير,thanks,ar
+تبارك الله عليك,thanks,ar
+شكرا خويا,thanks,ar
+مزيان شكرا,thanks,ar
+صافي شكرا,thanks,ar
+بسلامة,thanks,ar
+الله يحفظك,thanks,ar
+شكرا على المساعدة,thanks,ar
+يعطيك الصحة,thanks,ar
+شكرا بزاف خويا,thanks,ar
+ميرسي,thanks,ar
+mrc,thanks,mix
+merci bcp,thanks,mix
+merci infiniment khoya,thanks,mix
+merci frero,thanks,mix
+thx,thanks,mix
+thanks,thanks,mix
+thank you,thanks,mix
+choukran,thanks,mix
+chokran bzaf,thanks,mix
+choukran a sahbi,thanks,mix
+shokran,thanks,mix
+chokran 3la kolchi,thanks,mix
+lah ijazik bikhir,thanks,mix
+allah ijazik bkhir,thanks,mix
+lah yrhm lwalidin,thanks,mix
+allah yr7am lwalidin,thanks,mix
+baraka llahou fik,thanks,mix
+tbarkallah 3lik,thanks,mix
+lah ykhlik,thanks,mix
+allah ykhalik,thanks,mix
+yaatik se7a,thanks,mix
+ya3tik saha,thanks,mix
+lah y3tik saha,thanks,mix
+merci c'est top,thanks,mix
+merci ça m'aide beaucoup,thanks,mix
+merci pour les conseils,thanks,mix
+"merci, je vais négocier",thanks,mix
+"parfait, merci",thanks,mix
+c'est parfait merci beaucoup,thanks,mix
+"super, ça m'a bien aidé",thanks,mix
+"merci, tu m'as sauvé",thanks,mix
+"nadi, choukran",thanks,mix
+wa3er choukran,thanks,mix
+ok chokran,thanks,mix
+safi choukran,thanks,mix
+صافي شكرا,thanks,ar
+شكرا,thanks,ar
+شكرا بزاف,thanks,ar
+الله يرحم الوالدين,thanks,ar
+تبارك الله عليك,thanks,ar
+الله يعطيك الصحة خويا,thanks,ar
+بارك الله فيك,thanks,ar
+يعطيك الصحة,thanks,ar
+مرسي,thanks,ar
+مرسي بزاف,thanks,ar
+qu'est-ce qui influence le prix d'une voiture ?,explain_factors,fr
+quels sont les facteurs du prix ?,explain_factors,fr
+comment tu calcules le prix ?,explain_factors,fr
+comment fonctionne ton estimation ?,explain_factors,fr
+pourquoi ce prix ?,explain_factors,fr
+pourquoi le prix est si bas ?,explain_factors,fr
+pourquoi le prix est si élevé ?,explain_factors,fr
+explique moi ton calcul,explain_factors,fr
+sur quoi tu te bases ?,explain_factors,fr
+d'où viennent tes données ?,explain_factors,fr
+est-ce que le kilométrage compte beaucoup ?,explain_factors,fr
+est-ce que la ville change le prix ?,explain_factors,fr
+l'âge de la voiture est important ?,explain_factors,fr
+quel est le facteur le plus important ?,explain_factors,fr
+comment marche ton modèle ?,explain_factors,fr
+ton modèle est fiable ?,explain_factors,fr
+quelle est la précision ?,explain_factors,fr
+une boîte automatique coûte plus cher ?,explain_factors,fr
+le diesel est plus cher que l'essence ?,explain_factors,fr
+combien une voiture perd de valeur par an ?,explain_factors,fr
+pourquoi les voitures anciennes sont moins chères ?,explain_factors,fr
+c'est quoi le machine learning que tu utilises ?,explain_factors,fr
+tu utilises quel algorithme ?,explain_factors,fr
+explique les critères,explain_factors,fr
+quels critères font baisser le prix ?,explain_factors,fr
+comment tu sais si c'est une bonne affaire ?,explain_factors,fr
+quelle est ta marge d'erreur ?,explain_factors,fr
+explique-moi pourquoi,explain_factors,fr
+tu peux expliquer ta réponse ?,explain_factors,fr
+chno li kaybdel taman dyal tomobil ?,explain_factors,da
+kifach kat7seb taman ?,explain_factors,da
+3lach had taman ?,explain_factors,da
+3lach ghalya bzaf ?,explain_factors,da
+3lach rkhisa ?,explain_factors,da
+wach l kilometrage kaybdel taman ?,explain_factors,da
+wach lmdina katbdel taman ?,explain_factors,da
+chno homa l3awamil dyal taman ?,explain_factors,da
+kifach khddam lmodel dyalk ?,explain_factors,da
+wach nta mdi9 ?,explain_factors,da
+mnin jibti had data ?,explain_factors,da
+chrah lia kifach,explain_factors,da
+3lach tomobil l9dima rkhisa ?,explain_factors,da
+wach automatique ghalya kter ?,explain_factors,da
+fhmni 3lach,explain_factors,da
+kifach t3ref ila kant affaire mzyana ?,explain_factors,da
+explique lia 3lach,explain_factors,mix
+شنو اللي كيبدل الثمن ديال الطوموبيل؟,explain_factors,ar
+كيفاش كتحسب الثمن؟,explain_factors,ar
+علاش هاد الثمن؟,explain_factors,ar
+علاش غالية بزاف؟,explain_factors,ar
+علاش رخيصة؟,explain_factors,ar
+واش الكيلومتراج كيبدل الثمن؟,explain_factors,ar
+واش المدينة كتبدل الثمن؟,explain_factors,ar
+كيفاش خدام الموديل ديالك؟,explain_factors,ar
+منين جبتي هاد المعلومات؟,explain_factors,ar
+شرح ليا كيفاش,explain_factors,ar
+علاش الطوموبيلات القديمة رخيصة؟,explain_factors,ar
+واش الاوتوماتيك غالية كثر؟,explain_factors,ar
+فهمني علاش,explain_factors,ar
+واش نتا دقيق؟,explain_factors,ar
+شنو هوما العوامل ديال الثمن؟,explain_factors,ar
+comment tu calcules le prix,explain_factors,mix
+comment tu estimes,explain_factors,mix
+c'est quoi ta méthode,explain_factors,mix
+sur quoi tu te bases,explain_factors,mix
+d'où viennent tes données,explain_factors,mix
+tes chiffres viennent d'où,explain_factors,mix
+tu es fiable ?,explain_factors,mix
+ton estimation est précise ?,explain_factors,mix
+quelle est ta marge d'erreur,explain_factors,mix
+pourquoi tu donnes une fourchette,explain_factors,mix
+c'est quoi la fourchette,explain_factors,mix
+le kilométrage compte beaucoup ?,explain_factors,mix
+l'année compte plus que le kilométrage ?,explain_factors,mix
+"diesel ou essence, ça change le prix ?",explain_factors,mix
+la boîte auto augmente le prix ?,explain_factors,mix
+la ville change quelque chose ?,explain_factors,mix
+première main ça compte ?,explain_factors,mix
+pourquoi les allemandes sont chères,explain_factors,mix
+pourquoi dacia c'est pas cher,explain_factors,mix
+c'est quoi un modèle rare,explain_factors,mix
+kifach katcalculi taman,explain_factors,mix
+kifach kat3ref taman,explain_factors,mix
+mnin jbti had l2ar9am,explain_factors,mix
+wach nta d9i9 ?,explain_factors,mix
+chhal kat ghlat,explain_factors,mix
+3lach kat3tini fourchette,explain_factors,mix
+wach lkilometrage mohim bzaf,explain_factors,mix
+wach l3am mohim kter,explain_factors,mix
+lmazot wla lessence chkoun ghali,explain_factors,mix
+wach automatique ghalya kter,explain_factors,mix
+3lach lalmaniyin ghalyin,explain_factors,mix
+3lach dacia rkhissa,explain_factors,mix
+wach lmdina katbdl chi haja f taman,explain_factors,mix
+chno homa l3awamil dyal taman,explain_factors,mix
+chno li kaykhli tomobil tghla,explain_factors,mix
+chno li kaykhli tomobil trkhas,explain_factors,mix
+machine learning kifach khdam,explain_factors,mix
+كيفاش كتحسب الثمن؟,explain_factors,ar
+منين جبتي هاد الأرقام؟,explain_factors,ar
+علاش الأوتوماتيك غالية؟,explain_factors,ar
+شنو اللي كيأثر على الثمن؟,explain_factors,ar
+واش العام مهم كثر من الكيلومترات؟,explain_factors,ar
+شحال كتغلط فالتقدير؟,explain_factors,ar
+علاش كتعطيني فورشيت؟,explain_factors,ar
+quel temps fait-il demain ?,unknown,fr
+raconte moi une blague,unknown,fr
+qui a gagné le match hier ?,unknown,fr
+aide moi pour mon devoir de maths,unknown,fr
+quelle est la capitale de la France ?,unknown,fr
+tu aimes la musique ?,unknown,fr
+comment faire un tajine ?,unknown,fr
+je veux réserver un hôtel,unknown,fr
+quel est le prix d'un iphone ?,unknown,fr
+je veux acheter un appartement à Rabat,unknown,fr
+comment apprendre python ?,unknown,fr
+tu es un humain ?,unknown,fr
+quelle heure est-il ?,unknown,fr
+je cherche du travail,unknown,fr
+recommande moi un film,unknown,fr
+parle moi de toi,unknown,fr
+combien coûte un billet d'avion pour Paris ?,unknown,fr
+je veux louer une moto,unknown,fr
+comment réparer mon ordinateur ?,unknown,fr
+blabla,unknown,fr
+asdfgh,unknown,fr
+ok,unknown,fr
+hmm,unknown,fr
+quel est le meilleur restaurant à Marrakech ?,unknown,fr
+écris moi un poème,unknown,fr
+le Raja ou le Wydad ?,unknown,fr
+comment obtenir un visa ?,unknown,fr
+traduis ce texte en anglais,unknown,fr
+je m'ennuie,unknown,fr
+quelle est la date aujourd'hui ?,unknown,fr
+combien font 2 + 2 ?,unknown,fr
+je veux vendre mon téléphone,unknown,fr
+où se trouve la gare ?,unknown,fr
+tu connais chatgpt ?,unknown,fr
+chno lkhbar dyal lmatch ?,unknown,da
+3tini nokta,unknown,da
+kifach ndir tajine ?,unknown,da
+fin kayn chi café mzyan ?,unknown,da
+bghit nchri dar f casa,unknown,da
+chhal taman dyal iphone ?,unknown,da
+bghit nkhdem,unknown,da
+wach ghadi tchta lyoum ?,unknown,da
+chno smitk ?,unknown,da
+3awni f devoir,unknown,da
+bghit nsafar l spania,unknown,da
+chkoun rbe7 lmatch ?,unknown,da
+ana mklkh,unknown,da
+chhal f sa3a ?,unknown,da
+bghit nkri appartement,unknown,da
+wach kat3ref tghanni ?,unknown,da
+شنو الأخبار ديال الماتش؟,unknown,ar
+عطيني نكتة,unknown,ar
+كيفاش نطيب طاجين؟,unknown,ar
+فين كاين شي قهوة مزيانة؟,unknown,ar
+بغيت نشري دار فكازا,unknown,ar
+شحال الثمن ديال ايفون؟,unknown,ar
+بغيت نخدم,unknown,ar
+واش غادي تشتا اليوم؟,unknown,ar
+شنو سميتك؟,unknown,ar
+عاوني فالدوفوار,unknown,ar
+بغيت نسافر لسبانيا,unknown,ar
+شكون ربح الماتش؟,unknown,ar
+انا مقلق,unknown,ar
+شحال فالساعة؟,unknown,ar
+بغيت نكري أبارطما,unknown,ar
+quelle heure est il,unknown,mix
+il fait beau aujourd'hui ?,unknown,mix
+tu aimes le foot ?,unknown,mix
+qui a gagné le match ?,unknown,mix
+donne moi une recette de tajine,unknown,mix
+c'est quoi la capitale du japon,unknown,mix
+traduis bonjour en anglais,unknown,mix
+je veux réserver un hôtel,unknown,mix
+quel est le prix du bitcoin,unknown,mix
+achète moi un billet d'avion,unknown,mix
+tu peux coder un site web ?,unknown,mix
+parle moi de l'histoire du maroc,unknown,mix
+comment perdre du poids,unknown,mix
+je cherche du travail,unknown,mix
+combien coûte un appartement à casa,unknown,mix
+vends tu des motos ?,unknown,mix
+chno tayba lyoum,unknown,mix
+fin nmchi f l3otla,unknown,mix
+chkoun ghadi yrbe7 lkas,unknown,mix
+3tini chi nokta,unknown,mix
+bghit nchri telephone,unknown,mix
+chhal taman dyal lhwatf,unknown,mix
+fin kayn sbitar,unknown,mix
+kifach nkhdem visa,unknown,mix
+wach kayn chta ghedda,unknown,mix
+dir lia chi tswira,unknown,mix
+bghit n9ra lnglizia,unknown,mix
+3awni f lbac,unknown,mix
+lkra dyal lbare7,unknown,mix
+chno rayk f siyasa,unknown,mix
+bghit nkri dar,unknown,mix
+taman dyal lhem,unknown,mix
+شنو الجو اليوم؟,unknown,ar
+عطيني نكتة,unknown,ar
+شكون ربح الماتش؟,unknown,ar
+بغيت نكري دار فكازا,unknown,ar
+شحال ثمن الحولي؟,unknown,ar
+فين كاين شي سبيطار؟,unknown,ar
+asdfgh,unknown,mix
+ok,unknown,mix
+hmm,unknown,mix
+lol,unknown,mix
+???,unknown,mix
+test,unknown,mix
+1234,unknown,mix
+"j'ai un budget de 150 alf, quelle voiture acheter ?",budget_search,fr
+"j'ai un budget de 70 alf, quelle voiture acheter ?",budget_search,fr
+quelle voiture pour 150 alf ?,budget_search,fr
+quelle voiture pour 90000 ?,budget_search,fr
+je cherche une voiture à moins de 120k,budget_search,fr
+je cherche une voiture à moins de 90000,budget_search,fr
+que puis-je acheter avec 200000 dh ?,budget_search,fr
+"budget 10 melyoun, tu me conseilles quoi ?",budget_search,fr
+"budget 250 000 MAD, tu me conseilles quoi ?",budget_search,fr
+"je veux une voiture d'occasion, j'ai 90000",budget_search,fr
+"je veux une voiture d'occasion, j'ai 100 000 dh",budget_search,fr
+quelles voitures sont dans mon budget de 120k ?,budget_search,fr
+quelles voitures sont dans mon budget de 200000 dh ?,budget_search,fr
+voiture diesel pas chère pour 70 alf,budget_search,fr
+voiture diesel pas chère pour 60k,budget_search,fr
+je veux une automatique avec 250 000 MAD,budget_search,fr
+je veux une automatique avec 200000 dh,budget_search,fr
+quelle est la meilleure voiture pour 150 alf ?,budget_search,fr
+quelle est la meilleure voiture pour 60k ?,budget_search,fr
+"j'ai 90000, je veux une voiture familiale",budget_search,fr
+"j'ai 150 alf, je veux une voiture familiale",budget_search,fr
+avec 100 000 dh je peux avoir quoi comme voiture ?,budget_search,fr
+avec 70 alf je peux avoir quoi comme voiture ?,budget_search,fr
+cherche voiture budget max 10 melyoun,budget_search,fr
+cherche voiture budget max 250 000 MAD,budget_search,fr
+propose moi des voitures autour de 100 000 dh,budget_search,fr
+propose moi des voitures autour de 90000,budget_search,fr
+quelle voiture récente pour 10 melyoun ?,budget_search,fr
+quelle voiture récente pour 60k ?,budget_search,fr
+je voudrais acheter ma première voiture avec 70 alf,budget_search,fr
+je voudrais acheter ma première voiture avec 8 mlyon,budget_search,fr
+bghit tomobil b 100 000 dh,budget_search,da
+bghit tomobil b 60k,budget_search,da
+bghit nchri tomobil b 10 melyoun,budget_search,da
+bghit nchri tomobil b 90000,budget_search,da
+chno nchri b 100 000 dh ?,budget_search,da
+chno nchri b 70 alf ?,budget_search,da
+"3andi 150 alf, chno tnse7ni nchri ?",budget_search,da
+"3andi 100 000 dh, chno tnse7ni nchri ?",budget_search,da
+chno kayn f 150 alf ?,budget_search,da
+bghit chi tomobil diesel b 100 000 dh,budget_search,da
+bghit chi tomobil diesel b 120k,budget_search,da
+chi tomobil mzyana b 80000 dh,budget_search,da
+chi tomobil mzyana b 150 alf,budget_search,da
+"3andi ghir 60k, chno ndir ?",budget_search,da
+"3andi ghir 120k, chno ndir ?",budget_search,da
+bghit tonobil automatique b 250 000 MAD,budget_search,da
+bghit tonobil automatique b 60k,budget_search,da
+salam bghit nchri tomobil b 80000 dh,budget_search,da
+salam bghit nchri tomobil b 120k,budget_search,da
+wach kayna chi tomobil b 60k ?,budget_search,da
+wach kayna chi tomobil b 90000 ?,budget_search,da
+"budget dyali 10 melyoun, chno nakhod ?",budget_search,da
+bghit voiture b 250 000 MAD,budget_search,mix
+bghit voiture b 70 alf,budget_search,mix
+chno l voiture li tsla7 b 8 mlyon ?,budget_search,mix
+chno l voiture li tsla7 b 50 000 dirhams ?,budget_search,mix
+je cherche une voiture d'occasion,budget_search,fr
+aide moi à choisir une voiture,budget_search,fr
+quelle voiture acheter ?,budget_search,fr
+"je veux acheter une voiture, tu me conseilles quoi ?",budget_search,fr
+quelle voiture correspond à mon budget ?,budget_search,fr
+bghit nchri tomobil,budget_search,da
+chno tnse7ni nchri ?,budget_search,da
+bghit tomobil mosta3mla,budget_search,da
+3awni nkhtar tomobil,budget_search,da
+chi tomobil rkhisa ?,budget_search,da
+je cherche une voiture familiale pour 60k,budget_search,fr
+une citadine pour 200000 dh,budget_search,fr
+un SUV avec 60k,budget_search,fr
+"voiture économique qui consomme peu, budget 250 000 MAD",budget_search,fr
+"première voiture pour un jeune conducteur, 250 000 MAD",budget_search,fr
+une voiture de luxe pour 250 000 MAD ?,budget_search,fr
+"un 4x4 pour la montagne, j'ai 120k",budget_search,fr
+voiture 7 places pour 200000 dh,budget_search,fr
+bghit tomobil l l3ayla b 80000 dh,budget_search,da
+tomobil sghira l lmdina b 70 alf,budget_search,da
+bghit 4x4 b 120k,budget_search,da
+tomobil ma katakolch lmazot b 200000 dh,budget_search,da
+"awel tomobil liya, 3andi 120k",budget_search,da
+bghit chi tomobil fakhma b 10 melyoun,budget_search,da
+tomobil kbira l drari b 120k,budget_search,da
+chi tomobil 9lila f lmazot b 8 mlyon,budget_search,da
+j'ai pas beaucoup d'argent,budget_search,fr
+je n'ai pas les moyens pour une voiture chère,budget_search,fr
+"petit budget, je suis étudiant",budget_search,fr
+mon budget est serré,budget_search,fr
+je suis fauché mais il me faut une voiture,budget_search,fr
+"une voiture pas chère svp, j'ai peu d'argent",budget_search,fr
+ma3ndich bzaf dyal flous,budget_search,da
+flous 9lal 3andi,budget_search,da
+ana m9tou3 walakin khassni tomobil,budget_search,da
+"ghir hadchi li 3andi, chno nchri ?",budget_search,da
+budget sghir bzaf,budget_search,da
+ma kafinich lflous l tomobil ghalya,budget_search,da
+الفلوس قلال عندي,budget_search,ar
+ماعنديش بزاف ديال الفلوس,budget_search,ar
+انا مقطوع ولكن خاصني طوموبيل,budget_search,ar
+بغيت طوموبيل للعايلة ب 15 مليون,budget_search,ar
+طوموبيل صغيرة للمدينة ب 8 مليون,budget_search,ar
+بغيت 4x4 ب 20 مليون,budget_search,ar
+طوموبيل اقتصادية ماكتاكلش المازوط,budget_search,ar
+اول طوموبيل ليا ب 6 مليون,budget_search,ar
+بغيت نشري طوموبيل ب 8 مليون,budget_search,ar
+بغيت طوموبيل فحدود ستة المليون,budget_search,ar
+عندي 10 مليون شنو نشري؟,budget_search,ar
+شنو كاين ف 7 مليون؟,budget_search,ar
+بغيت شي طوموبيل ديزل ب 9 مليون,budget_search,ar
+عندي غير 6 مليون شنو ندير؟,budget_search,ar
+بغيت طوموبيل اوتوماتيك ب 15 مليون,budget_search,ar
+شنو تنصحني نشري ب 12 مليون؟,budget_search,ar
+بغيت نشري طوموبيل,budget_search,ar
+شنو تنصحني نشري؟,budget_search,ar
+بغيت طوموبيل مستعملة,budget_search,ar
+عاوني نختار طوموبيل,budget_search,ar
+شي طوموبيل رخيصة؟,budget_search,ar
+البودجي ديالي 100 الف درهم شنو ناخد؟,budget_search,ar
+واش كاينة شي طوموبيل ب 80 الف درهم؟,budget_search,ar
+bghit tomobil fi hodod 6 lmlyon,budget_search,da
+chi tomobil f hodod 8 mlyon,budget_search,da
+3andi tqriban 10 mlyon,budget_search,da
+bghit tomobil b chi 7 mlyon,budget_search,da
+fi hodod 100 alf dh chno kayn ?,budget_search,da
+budget dyali 6 lmlyon,budget_search,da
+bghit nchri tomobil walakin 3andi ghir 5 mlyon,budget_search,da
+chno ymken nchri b 9 lmlyon ?,budget_search,da
+3andi 8 mlyon,budget_search,mix
+3ndi 120 alf,budget_search,mix
+budget dyali 15 mlyon,budget_search,mix
+3andi ghir 5 mlyon,budget_search,mix
+3andi 90 alf derham,budget_search,mix
+bghit tomobil ma tfoutch 10 mlyon,budget_search,mix
+chi tomobil b 7 mlyon,budget_search,mix
+chno kayn b 6 mlyon,budget_search,mix
+ach nchri b 100 alf,budget_search,mix
+chno tnsa7ni b 12 mlyon,budget_search,mix
+chno ban lik b 9 mlyon,budget_search,mix
+wach kayna chi tomobil mzyana b 4 mlyon,budget_search,mix
+bghit diesel b 13 mlyon,budget_search,mix
+bghit automatique b 20 mlyon,budget_search,mix
+chi tomobil l khdma b 8 mlyon,budget_search,mix
+j'ai 80000 dh,budget_search,mix
+j'ai un budget de 65000 dh,budget_search,mix
+budget 150k,budget_search,mix
+max 100000 dh,budget_search,mix
+pas plus de 70 000 dh,budget_search,mix
+que puis-je acheter avec 90k,budget_search,mix
+voiture à moins de 50 000 dh,budget_search,mix
+une bonne voiture pour 110 000 dh,budget_search,mix
+conseille moi une voiture pour 85 000 dh,budget_search,mix
+quelle voiture fiable pour 120k,budget_search,mix
+une diesel pour 95 000 dh,budget_search,mix
+une automatique pour 180 000 dh max,budget_search,mix
+voiture pas chère et fiable,budget_search,mix
+je cherche une voiture pour aller au travail,budget_search,mix
+"je veux une voiture, j'ai 9 millions de centimes",budget_search,mix
+quelles options avec 60 000 dirhams,budget_search,mix
+propose moi des voitures dans mon budget,budget_search,mix
+aide moi à trouver une voiture,budget_search,mix
+je cherche une voiture d'occasion,budget_search,mix
+bghit nchri tomobil,budget_search,mix
+bghit tomobil,budget_search,mix
+ana baghi tomobil mosta3mla,budget_search,mix
+9elleb lia 3la tomobil,budget_search,mix
+عندي 8 مليون شنو نشري,budget_search,ar
+بغيت طوموبيل ب 10 مليون,budget_search,ar
+شنو كاين ب 6 مليون؟,budget_search,ar
+بغيت طوموبيل مستعملة,budget_search,ar
+عندي 90 الف درهم,budget_search,ar
+بغيت ديزيل ب 12 مليون,budget_search,ar
+قلب ليا على طوموبيل مزيانة,budget_search,ar
+الميزانية ديالي 15 مليون,budget_search,ar
+70 alf quelle voiture,budget_search,mix
+120k quelle voiture,budget_search,mix
+90000 quelle voiture,budget_search,mix
+j'ai 90000 je prends quoi,budget_search,mix
+j'ai 60k je prends quoi,budget_search,mix
+j'ai 200000 dh je prends quoi,budget_search,mix
+avec 90000 on peut avoir quoi,budget_search,mix
+avec 250 000 MAD on peut avoir quoi,budget_search,mix
+avec 10 melyoun on peut avoir quoi,budget_search,mix
+3andi 8 mlyon chno nchri,budget_search,mix
+3andi 90000 chno nchri,budget_search,mix
+b 8 mlyon chno kayn,budget_search,mix
+b 250 000 MAD chno kayn,budget_search,mix
+b 10 melyoun chno kayn,budget_search,mix
+ma3andich kter mn 80000 dh,budget_search,mix
+ma3andich kter mn 90000,budget_search,mix
+ma3andich kter mn 50 000 dirhams,budget_search,mix
+budget 250 000 MAD max,budget_search,mix
+budget 60k max,budget_search,mix
+propose moi une voiture a 200000 dh,budget_search,mix
+propose moi une voiture a 10 melyoun,budget_search,mix
+propose moi une voiture a 90000,budget_search,mix
+chi tomobil b 8 mlyon mzyana,budget_search,mix
+chi tomobil b 100 000 dh mzyana,budget_search,mix
+chi tomobil b 150 alf mzyana,budget_search,mix
+عندي 6 مليون شنو نشري؟,budget_search,ar
+عندي 15 مليون شنو نشري؟,budget_search,ar
+عندي 8 مليون شنو نشري؟,budget_search,ar
+بغيت طوموبيل ب 6 مليون,budget_search,ar
+بغيت طوموبيل ب 12 مليون,budget_search,ar
+بغيت طوموبيل ب 7 ملايين,budget_search,ar
+شنو كاين ب 120 الف درهم؟,budget_search,ar
+شنو كاين ب 6 مليون؟,budget_search,ar
+شنو كاين ب 15 مليون؟,budget_search,ar
+"Hyundai Accent 2014 à 130000 dhs, c'est un bon prix ?",evaluate_listing,fr
+"Dacia Logan 2023 à 120 000 dh, c'est un bon prix ?",evaluate_listing,fr
+est-ce que 95k pour une Fiat Palio 2013 c'est correct ?,evaluate_listing,fr
+est-ce que 65 alf pour une Peugeot 3008 2016 c'est correct ?,evaluate_listing,fr
+"j'ai vu une Opel Corsa de 2014 avec 120000 km à 45000 dh, je l'achète ?",evaluate_listing,fr
+"j'ai vu une Opel Corsa de 2014 avec 180 000 km à 60000 dirhams, je l'achète ?",evaluate_listing,fr
+"une annonce Renault Kangoo 2008 95k km vendue 180k dh, bonne affaire ?",evaluate_listing,fr
+"une annonce Mercedes Classe C 2011 140 000 kilometres vendue 180k dh, bonne affaire ?",evaluate_listing,fr
+"le vendeur demande 210 000 DH pour sa Sandero 2013, c'est trop cher ?",evaluate_listing,fr
+"le vendeur demande 120 000 dh pour sa Peugeot 3008 2006, c'est trop cher ?",evaluate_listing,fr
+"Clio 4 2015, 95k km, prix 12 mlyoun : tu en penses quoi ?",evaluate_listing,fr
+"Renault Kangoo 2019, 300000km, prix 210 000 DH : tu en penses quoi ?",evaluate_listing,fr
+est-ce que je dois acheter cette voiture à 60000 dirhams ?,evaluate_listing,fr
+est-ce que je dois acheter cette voiture à 45000 dh ?,evaluate_listing,fr
+évalue cette annonce : Hyundai Accent 2014 70 alf dh,evaluate_listing,fr
+évalue cette annonce : Fiat Palio 2012 99 000 MAD,evaluate_listing,fr
+c'est une arnaque 45000 dh pour une Range Rover Evoque ?,evaluate_listing,fr
+c'est une arnaque 60000 dirhams pour une Fiat Uno ?,evaluate_listing,fr
+ce prix est-il raisonnable : 12 mlyoun ?,evaluate_listing,fr
+ce prix est-il raisonnable : 65 alf ?,evaluate_listing,fr
+"on me propose une Peugeot 208 à 300 000 dh, je négocie ?",evaluate_listing,fr
+"on me propose une Fiat Palio à 70 alf dh, je négocie ?",evaluate_listing,fr
+vaut-il la peine d'acheter une Kia Picanto 2011 à 8 mlyon ?,evaluate_listing,fr
+vaut-il la peine d'acheter une Fiat Uno 2013 à 70 alf dh ?,evaluate_listing,fr
+"Opel Corsa 2015 à 85000 dh, trop cher ou pas ?",evaluate_listing,fr
+"Duster 2013 à 85000 dh, trop cher ou pas ?",evaluate_listing,fr
+vérifie cette annonce pour moi,evaluate_listing,fr
+je veux savoir si cette offre est bonne,evaluate_listing,fr
+"Citroen C3 2021 b 60000 dirhams, wach mzyan ?",evaluate_listing,da
+"Citroen C3 2015 b 45000 dh, wach mzyan ?",evaluate_listing,da
+wach 210 000 DH f Fiat Uno 2014 ghalya ?,evaluate_listing,da
+wach 180k dh f Citroen C3 2017 ghalya ?,evaluate_listing,da
+"l9it Hyundai Accent 2018 b 99 000 MAD, nchriha ?",evaluate_listing,da
+"l9it Megane 2010 b 45000 dh, nchriha ?",evaluate_listing,da
+wach nchri Audi A3 b 65 alf ?,evaluate_listing,da
+wach nchri Citroen C3 b 45000 dh ?,evaluate_listing,da
+"mol tomobil tlb 210 000 DH f Ford Focus dyalo, wach m3a9oul ?",evaluate_listing,da
+"mol tomobil tlb 65 alf f Duster dyalo, wach m3a9oul ?",evaluate_listing,da
+"Opel Corsa 2012 60 alf km b 99 000 MAD, chno ban lik ?",evaluate_listing,da
+"Kia Sportage 2009 120000 km b 85000 dh, chno ban lik ?",evaluate_listing,da
+wach had taman mzyan : 130000 dhs ?,evaluate_listing,da
+wach had l'annonce mzyana ?,evaluate_listing,da
+wach nchriha wla la ?,evaluate_listing,da
+"kaybi3ha b 130000 dhs, wach nchriha ?",evaluate_listing,da
+"kaybi3ha b 45000 dh, wach nchriha ?",evaluate_listing,da
+"Skoda Octavia b 8 mlyon, wach affaire ?",evaluate_listing,da
+"Megane b 130000 dhs, wach affaire ?",evaluate_listing,da
+wach Opel Corsa 2013 b 12 mlyoun ghalya ?,evaluate_listing,da
+wach Kia Picanto 2019 b 120 000 dh ghalya ?,evaluate_listing,da
+"tla3 lia 60000 dirhams f Renault Kangoo, wach n9ss ?",evaluate_listing,da
+"tla3 lia 180k dh f Hyundai Accent, wach n9ss ?",evaluate_listing,da
+Fiat Palio 2018 à 8 mlyon wach mzyan ?,evaluate_listing,mix
+Ford Focus 2006 à 150000 wach mzyan ?,evaluate_listing,mix
+"bghit nchri Peugeot 3008 2023 b 180k dh, wach bon prix ?",evaluate_listing,mix
+"bghit nchri Seat Ibiza 2005 b 70 alf dh, wach bon prix ?",evaluate_listing,mix
+لقيت لوغان 2018 ب 9 مليون، نشريها؟,evaluate_listing,ar
+واش كولف 7 2016 ب 15 مليون غالية؟,evaluate_listing,ar
+مول الطوموبيل طلب 12 مليون فداستر 2017 واش معقول؟,evaluate_listing,ar
+واش هاد الثمن مزيان؟,evaluate_listing,ar
+واش نشريها ولا لا؟,evaluate_listing,ar
+كليو 2019 ب 11 مليون واش أفير؟,evaluate_listing,ar
+واش هاد لانونص مزيانة؟,evaluate_listing,ar
+كيبيعها ب 13 مليون واش نشريها؟,evaluate_listing,ar
+بولو 2015 ب 9 مليون و 150 الف كيلومتر واش مزيان؟,evaluate_listing,ar
+طلع ليا 16 مليون فتوسان 2018 واش نقص؟,evaluate_listing,ar
+بيجو 208 2020 ب 15 مليون واش غالية؟,evaluate_listing,ar
+لقيت سانديرو 2016 ب 7 مليون شنو بان ليك؟,evaluate_listing,ar
+واش ثمن 10 مليون فاكسنت 2017 مزيان؟,evaluate_listing,ar
+ب 14 مليون كيبيع كولف 6 واش معقول؟,evaluate_listing,ar
+شوف ليا هاد الطوموبيل واش الثمن مزيان,evaluate_listing,ar
+wach had lprix mzyan,evaluate_listing,mix
+wach taman m3a9oul,evaluate_listing,mix
+wach nchriha wla la,evaluate_listing,mix
+nakhodha wla la,evaluate_listing,mix
+nchriha ?,evaluate_listing,mix
+wach ghalya,evaluate_listing,mix
+wach rkhissa bzaf,evaluate_listing,mix
+wach hadi affaire,evaluate_listing,mix
+wach fiha chi blan,evaluate_listing,mix
+chno ban lik f had l'annonce,evaluate_listing,mix
+l9it annonce f avito,evaluate_listing,mix
+kayna wa7da f avito,evaluate_listing,mix
+wahed bghi ybi3 lia,evaluate_listing,mix
+sahbi baghi ybi3 lia tomobilto,evaluate_listing,mix
+lbayaa talb,evaluate_listing,mix
+talb fiha,evaluate_listing,mix
+kaytlob fiha,evaluate_listing,mix
+c'est un bon prix ?,evaluate_listing,mix
+c'est une arnaque ?,evaluate_listing,mix
+j'achète ou pas ?,evaluate_listing,mix
+je prends ?,evaluate_listing,mix
+ça vaut le coup ?,evaluate_listing,mix
+bon plan ?,evaluate_listing,mix
+le prix est correct ?,evaluate_listing,mix
+c'est trop cher ?,evaluate_listing,mix
+j'ai vu une annonce sur avito,evaluate_listing,mix
+un ami me vend sa voiture,evaluate_listing,mix
+le vendeur veut,evaluate_listing,mix
+il demande,evaluate_listing,mix
+prix demandé,evaluate_listing,mix
+tu peux vérifier cette annonce ?,evaluate_listing,mix
+analyse cette annonce,evaluate_listing,mix
+donne moi ton avis sur cette offre,evaluate_listing,mix
+واش هاد الثمن مزيان؟,evaluate_listing,ar
+واش نشريها؟,evaluate_listing,ar
+واش غالية؟,evaluate_listing,ar
+لقيت إعلان فأفيتو,evaluate_listing,ar
+البياع طالب فيها,evaluate_listing,ar
+كيطلب فيها,evaluate_listing,ar
+واش هادي فرصة؟,evaluate_listing,ar
+نشريها ولا لا؟,evaluate_listing,ar
+Palio 2015 120000 km 99 000 MAD avis ?,evaluate_listing,mix
+Kangoo 2008 300000km 210 000 DH avis ?,evaluate_listing,mix
+Polo 2007 95k km 45000 dh avis ?,evaluate_listing,mix
+Punto 2007 a 65 alf bon deal ?,evaluate_listing,mix
+Partner 2007 a 99 000 MAD bon deal ?,evaluate_listing,mix
+Dokker 2014 a 95k bon deal ?,evaluate_listing,mix
+Accent 2009 95k c'est ok ?,evaluate_listing,mix
+Evoque 2006 99 000 MAD c'est ok ?,evaluate_listing,mix
+Kuga 2010 95k c'est ok ?,evaluate_listing,mix
+Clio 2016 f 99 000 MAD nakhodha ?,evaluate_listing,mix
+Classe C 2022 f 150000 nakhodha ?,evaluate_listing,mix
+Fiesta 2019 f 12 mlyoun nakhodha ?,evaluate_listing,mix
+Passat 2009 b 300 000 dh m3a9oula ?,evaluate_listing,mix
+Fiesta 2021 b 300 000 dh m3a9oula ?,evaluate_listing,mix
+Passat 2019 b 60000 dirhams m3a9oula ?,evaluate_listing,mix
+kayna Santa Fe 2016 b 60000 dirhams,evaluate_listing,mix
+kayna Punto 2016 b 150000,evaluate_listing,mix
+kayna Santa Fe 2015 b 60000 dirhams,evaluate_listing,mix
+lbayaa talb 65 alf f Golf 7 2006,evaluate_listing,mix
+lbayaa talb 60000 dirhams f Serie 5 2005,evaluate_listing,mix
+lbayaa talb 180k dh f Tucson 2022,evaluate_listing,mix
+on me vend une Picanto 2008 pour 85000 dh,evaluate_listing,mix
+on me vend une Kangoo 2020 pour 45000 dh,evaluate_listing,mix
+on me vend une Golf 7 2018 pour 85000 dh,evaluate_listing,mix
+"Caddy de 2021 a 70 alf dh, j'y vais ?",evaluate_listing,mix
+"Palio de 2006 a 99 000 MAD, j'y vais ?",evaluate_listing,mix
+"Dokker de 2007 a 70 alf dh, j'y vais ?",evaluate_listing,mix
+le vendeur veut 70 alf dh pour sa Ibiza 2006,evaluate_listing,mix
+le vendeur veut 12 mlyoun pour sa Serie 3 2010,evaluate_listing,mix
+le vendeur veut 85000 dh pour sa Lodgy 2011,evaluate_listing,mix
+annonce C4 2017 75 000 km prix 300 000 dh,evaluate_listing,mix
+annonce Accent 2016 120000 km prix 300 000 dh,evaluate_listing,mix
+annonce Yaris 2016 300000km prix 8 mlyon,evaluate_listing,mix
+130000 dhs pour une Palio 2010 c'est trop ?,evaluate_listing,mix
+8 mlyon pour une Symbol 2007 c'est trop ?,evaluate_listing,mix
+70 alf dh pour une Berlingo 2007 c'est trop ?,evaluate_listing,mix
+sa7bi baghi ybi3 lia Micra 2019 b 70 alf dh,evaluate_listing,mix
+sa7bi baghi ybi3 lia Corsa 2006 b 120 000 dh,evaluate_listing,mix
+sa7bi baghi ybi3 lia Duster 2019 b 85000 dh,evaluate_listing,mix
+لقيت سيمبول 2023 ب 90 الف درهم، واش نشريها؟,evaluate_listing,ar
+لقيت بيكانتو 2023 ب 6 مليون، واش نشريها؟,evaluate_listing,ar
+لقيت بارتنر 2014 ب 10 مليون، واش نشريها؟,evaluate_listing,ar
+أكسنت 2015 ب 7 ملايين واش غالية؟,evaluate_listing,ar
+أكسنت 2008 ب 8 مليون واش غالية؟,evaluate_listing,ar
+باسات 2008 ب 8 مليون واش غالية؟,evaluate_listing,ar
+البياع طالب 10 مليون ف كادي 2012,evaluate_listing,ar
+البياع طالب 10 مليون ف توسان 2018,evaluate_listing,ar
+البياع طالب 12 مليون ف ميغان 2018,evaluate_listing,ar
+كورولا 2018 ب 12 مليون واش مزيانة؟,evaluate_listing,ar
+كانغو 2007 ب 10 مليون واش مزيانة؟,evaluate_listing,ar
+أكسنت 2011 ب 7 ملايين واش مزيانة؟,evaluate_listing,ar
+combien vaut une Fiat Uno 2018 ?,predict_price,fr
+combien vaut une Kia Picanto 2018 ?,predict_price,fr
+quel est le prix d'une Touareg de 2017 ?,predict_price,fr
+quel est le prix d'une Passat de 2022 ?,predict_price,fr
+estime le prix de ma BMW Serie 3 2005,predict_price,fr
+estime le prix de ma Fiat Uno 2010,predict_price,fr
+à combien je peux vendre ma Touareg 2019 140 000 kilometres ?,predict_price,fr
+à combien je peux vendre ma Renault Kangoo 2018 180 000 km ?,predict_price,fr
+prix d'une Dacia Logan 2022 avec 140 000 kilometres ?,predict_price,fr
+prix d'une Dokker 2006 avec 120000 km ?,predict_price,fr
+combien coûte une Fiat Palio 2005 d'occasion ?,predict_price,fr
+combien coûte une Hyundai Accent 2008 d'occasion ?,predict_price,fr
+donne moi le prix du marché pour une Polo 2016,predict_price,fr
+donne moi le prix du marché pour une Mercedes Classe C 2023,predict_price,fr
+quelle est la valeur de ma voiture ?,predict_price,fr
+estimation pour BMW Serie 3 2012 60 alf km,predict_price,fr
+estimation pour Skoda Octavia 2008 120000 km,predict_price,fr
+je veux connaître le prix de ma voiture,predict_price,fr
+combien je dois demander pour ma Fiat Uno ?,predict_price,fr
+combien je dois demander pour ma Dokker ?,predict_price,fr
+le juste prix d'une Duster 2021 ?,predict_price,fr
+le juste prix d'une Kia Sportage 2022 ?,predict_price,fr
+quelle est la cote d'une Citroen C3 2023 ?,predict_price,fr
+quelle est la cote d'une Opel Corsa 2007 ?,predict_price,fr
+estime ma voiture,predict_price,fr
+prix argus Dacia Logan 2015,predict_price,fr
+prix argus Tucson 2013,predict_price,fr
+chhal taswa Polo 2013 ?,predict_price,da
+chhal taswa Fiat Palio 2012 ?,predict_price,da
+chhal taman dyal Audi A3 2012 ?,predict_price,da
+chhal taman dyal Polo 2019 ?,predict_price,da
+b chhal nbi3 Mercedes Classe C dyali ?,predict_price,da
+b chhal nbi3 Sandero dyali ?,predict_price,da
+chhal kayswa Megane 2015 75 000 km ?,predict_price,da
+chhal kayswa Mercedes Classe C 2012 250000 km ?,predict_price,da
+ch7al taman Peugeot 208 2022 ?,predict_price,da
+ch7al taman Fiat Palio 2020 ?,predict_price,da
+chhal tswa tomobil dyali ?,predict_price,da
+bghit n3ref taman dyal Mercedes Classe C 2022,predict_price,da
+bghit n3ref taman dyal Clio 4 2014,predict_price,da
+b ch7al kayt3amlo Fiat Uno 2020 ?,predict_price,da
+b ch7al kayt3amlo Mercedes Classe C 2020 ?,predict_price,da
+chhal ytlbo f Clio 4 2020 ?,predict_price,da
+chhal ytlbo f Toyota Corolla 2023 ?,predict_price,da
+kifach nqiyem tomobil dyali ?,predict_price,da
+chhal ghadi tjib lia Peugeot 208 ?,predict_price,da
+chhal ghadi tjib lia Seat Ibiza ?,predict_price,da
+chhal taman l7a9i9i dyal BMW Serie 3 2006 ?,predict_price,da
+chhal taman l7a9i9i dyal Dokker 2013 ?,predict_price,da
+3tini taman dyal Kia Picanto 2022,predict_price,da
+3tini taman dyal Citroen C3 2020,predict_price,da
+chhal taswa Mercedes Classe C diesel 2014 ?,predict_price,da
+chhal taswa Sandero diesel 2013 ?,predict_price,da
+prix Peugeot 208 2012 chhal ?,predict_price,mix
+prix Opel Corsa 2007 chhal ?,predict_price,mix
+شحال تسوى لوغان 2018؟,predict_price,ar
+شحال الثمن ديال كولف 7 2016؟,predict_price,ar
+بشحال نبيع داستر ديالي؟,predict_price,ar
+شحال كتسوى كليو 2017؟,predict_price,ar
+بغيت نعرف الثمن ديال توسان 2019,predict_price,ar
+شحال تسوى الطوموبيل ديالي؟,predict_price,ar
+شحال الثمن الحقيقي ديال بولو 2015؟,predict_price,ar
+عطيني الثمن ديال سانديرو 2016,predict_price,ar
+شحال يطلبو فميغان 2014؟,predict_price,ar
+بشحال كيتعاملو ف بيكانتو 2018؟,predict_price,ar
+كيفاش نقيم الطوموبيل ديالي؟,predict_price,ar
+شحال غادي تجيب ليا اكسنت؟,predict_price,ar
+شحال تسوى باسات 2012 ديزل؟,predict_price,ar
+شحال الثمن ديال بيجو 208 2019؟,predict_price,ar
+قيم ليا الطوموبيل ديالي,predict_price,ar
+chhal tswa,predict_price,mix
+ch7al tswa,predict_price,mix
+shhal tswa,predict_price,mix
+chhal kadir,predict_price,mix
+chhal katswa,predict_price,mix
+b chhal nbi3ha,predict_price,mix
+b ch7al tbi3,predict_price,mix
+chhal ghadi njib fiha,predict_price,mix
+chhal tjib,predict_price,mix
+taman dyalha chhal,predict_price,mix
+chno taman dyal,predict_price,mix
+bghit n3ref taman dyal,predict_price,mix
+chhal taman dyal tomobil dyali,predict_price,mix
+chhal ybi3ouha f souk,predict_price,mix
+ch7al kayswaw,predict_price,mix
+combien ça vaut,predict_price,mix
+elle vaut combien,predict_price,mix
+quel est son prix,predict_price,mix
+prix d'une,predict_price,mix
+valeur d'une,predict_price,mix
+estimation de prix,predict_price,mix
+estime le prix,predict_price,mix
+combien je peux la vendre,predict_price,mix
+à quel prix vendre,predict_price,mix
+quel prix demander pour ma voiture,predict_price,mix
+cote de ma voiture,predict_price,mix
+"je veux vendre ma voiture, quel prix",predict_price,mix
+prix moyen d'une,predict_price,mix
+combien coûte une,predict_price,mix
+tu peux estimer ma voiture ?,predict_price,mix
+شحال تسوى,predict_price,ar
+شحال كتسوى,predict_price,ar
+بشحال نبيعها,predict_price,ar
+شحال تجيب,predict_price,ar
+شنو الثمن ديال,predict_price,ar
+بغيت نعرف الثمن ديال,predict_price,ar
+شحال ثمن,predict_price,ar
+بغيت نبيع طوموبيلتي بشحال,predict_price,ar
+prix Focus 2023,predict_price,mix
+prix Fiesta 2007,predict_price,mix
+prix Punto 2013,predict_price,mix
+Q5 2017 combien ?,predict_price,mix
+Classe C 2014 combien ?,predict_price,mix
+Golf 6 2019 combien ?,predict_price,mix
+Octavia 2022 ch7al,predict_price,mix
+Touareg 2021 ch7al,predict_price,mix
+Picanto 2005 ch7al,predict_price,mix
+taman 208 2014,predict_price,mix
+taman 500 2009,predict_price,mix
+taman Swift 2009,predict_price,mix
+cote Evoque 2008,predict_price,mix
+cote Passat 2012,predict_price,mix
+cote i10 2009,predict_price,mix
+estimation Evoque 2023 95k km,predict_price,mix
+estimation Clio 2007 60 alf km,predict_price,mix
+estimation Qashqai 2020 60 alf km,predict_price,mix
+ma A3 2017 vaut combien,predict_price,mix
+ma Passat 2018 vaut combien,predict_price,mix
+ma Golf 7 2015 vaut combien,predict_price,mix
+à combien vendre ma Fiesta 2022,predict_price,mix
+à combien vendre ma 301 2019,predict_price,mix
+à combien vendre ma Rav4 2018,predict_price,mix
+b chhal nbi3 Accent dyali 2020,predict_price,mix
+b chhal nbi3 Q5 dyali 2007,predict_price,mix
+b chhal nbi3 Fabia dyali 2006,predict_price,mix
+Hilux 2008 chhal tswa f souk,predict_price,mix
+Tipo 2006 chhal tswa f souk,predict_price,mix
+Focus 2007 chhal tswa f souk,predict_price,mix
+chhal katswa 301 2008 lyoum,predict_price,mix
+chhal katswa Golf 7 2021 lyoum,predict_price,mix
+chhal katswa Golf 6 2020 lyoum,predict_price,mix
+شحال تسوى سيمبول 2015؟,predict_price,ar
+شحال تسوى إيبيزا 2016؟,predict_price,ar
+شحال تسوى كادي 2014؟,predict_price,ar
+بشحال نبيع توسان 2012 ديالي؟,predict_price,ar
+بشحال نبيع تيغوان 2021 ديالي؟,predict_price,ar
+بشحال نبيع إيبيزا 2018 ديالي؟,predict_price,ar
+شنو الثمن ديال بيرلينغو 2020؟,predict_price,ar
+شنو الثمن ديال كورولا 2006؟,predict_price,ar
+شنو الثمن ديال كليو 2017؟,predict_price,ar
+Skoda Octavia ou Megane ?,compare_cars,fr
+Peugeot 208 ou Ford Focus ?,compare_cars,fr
+"Peugeot 308 ou Audi A3, laquelle choisir ?",compare_cars,fr
+"Clio 4 ou Peugeot 3008, laquelle choisir ?",compare_cars,fr
+Renault Kangoo vs Dacia Logan,compare_cars,fr
+Opel Corsa vs Renault Kangoo,compare_cars,fr
+compare Peugeot 308 et Dokker,compare_cars,fr
+compare BMW Serie 3 et Citroen C3,compare_cars,fr
+comparer Citroen C3 avec Touareg 2015,compare_cars,fr
+comparer Touareg avec Citroen C3 2020,compare_cars,fr
+quelle est la meilleure entre Clio 4 et Ford Focus ?,compare_cars,fr
+quelle est la meilleure entre Peugeot 208 et Range Rover Evoque ?,compare_cars,fr
+"Fiat Uno 2019 ou Audi A3 2019, tu conseilles quoi ?",compare_cars,fr
+"Peugeot 308 2020 ou Tucson 2020, tu conseilles quoi ?",compare_cars,fr
+je hésite entre Fiat Palio et Renault Kangoo,compare_cars,fr
+je hésite entre Peugeot 3008 et Polo,compare_cars,fr
+mieux vaut Skoda Octavia ou Kia Sportage ?,compare_cars,fr
+mieux vaut Audi A3 ou Dacia Logan ?,compare_cars,fr
+différence entre Opel Corsa et Passat ?,compare_cars,fr
+différence entre Opel Corsa et Hyundai Accent ?,compare_cars,fr
+"Polo contre Renault Kangoo, laquelle garde sa valeur ?",compare_cars,fr
+"Kia Picanto contre Ford Focus, laquelle garde sa valeur ?",compare_cars,fr
+Passat wla Skoda Octavia ?,compare_cars,da
+Renault Kangoo wla Range Rover Evoque ?,compare_cars,da
+chkon hsen Mercedes Classe C wla Megane ?,compare_cars,da
+chkon hsen Ford Focus wla Audi A3 ?,compare_cars,da
+"Range Rover Evoque wla Audi A3, chno nakhod ?",compare_cars,da
+"Polo wla Kia Picanto, chno nakhod ?",compare_cars,da
+9arn liya Clio 4 m3a Touareg,compare_cars,da
+9arn liya Sandero m3a Kia Sportage,compare_cars,da
+ana mhyer bin Peugeot 308 w BMW Serie 3,compare_cars,da
+ana mhyer bin Peugeot 208 w Peugeot 308,compare_cars,da
+ach ahsan Fiat Uno ola Dokker 2009 ?,compare_cars,da
+ach ahsan Touareg ola Skoda Octavia 2017 ?,compare_cars,da
+chno lfar9 bin Fiat Uno w Sandero ?,compare_cars,da
+chno lfar9 bin Polo w Peugeot 3008 ?,compare_cars,da
+wach Golf 7 hsen men Kia Picanto ?,compare_cars,da
+wach Peugeot 208 hsen men Range Rover Evoque ?,compare_cars,da
+Mercedes Classe C ola Peugeot 3008 chkoun mzyana ?,compare_cars,da
+Mercedes Classe C ola Tucson chkoun mzyana ?,compare_cars,da
+bghit n9arn Peugeot 308 m3a Citroen C3,compare_cars,mix
+bghit n9arn Duster m3a Golf 7,compare_cars,mix
+compare liya Passat w BMW Serie 3,compare_cars,mix
+compare liya Renault Kangoo w Ford Focus,compare_cars,mix
+compare deux voitures,compare_cars,fr
+je veux comparer deux voitures,compare_cars,fr
+tu peux comparer des modèles ?,compare_cars,fr
+laquelle est la meilleure ?,compare_cars,fr
+aide moi à choisir entre deux voitures,compare_cars,fr
+comparaison de voitures,compare_cars,fr
+bghit n9arn jouj tomobilat,compare_cars,da
+9arn liya jouj tonobilat,compare_cars,da
+chkoun fihoum hsen ?,compare_cars,da
+mhyer bin jouj tomobilat,compare_cars,da
+wach t9der t9arn bin tomobilat ?,compare_cars,da
+ach men wahda hsen ?,compare_cars,da
+لوغان ولا سانديرو؟,compare_cars,ar
+شكون حسن غولف 7 ولا كليو 4؟,compare_cars,ar
+قارن ليا بين داستر و توسان,compare_cars,ar
+انا محير بين بولو و 208,compare_cars,ar
+شنو الفرق بين بيكانتو و i10؟,compare_cars,ar
+واش لوغان حسن من سانديرو؟,compare_cars,ar
+بغيت نقارن جوج طوموبيلات,compare_cars,ar
+اش احسن كليو ولا 208؟,compare_cars,ar
+شكون فيهم حسن؟,compare_cars,ar
+مقارنة بين جوج طوموبيلات,compare_cars,ar
+chkoun ahsan,compare_cars,mix
+achmen wahda ahsan,compare_cars,mix
+chno ahsan fihom,compare_cars,mix
+ach nakhod fihom,compare_cars,mix
+mhayer bin jouj,compare_cars,mix
+mtrdd bin jouj tomobilat,compare_cars,mix
+wa7da wla lokhra,compare_cars,mix
+9arenhom liya,compare_cars,mix
+ach lfar9 binathom,compare_cars,mix
+chkoun li ahsan l lfamilia,compare_cars,mix
+laquelle choisir,compare_cars,mix
+laquelle est la plus fiable,compare_cars,mix
+laquelle prendre,compare_cars,mix
+j'hésite entre deux modèles,compare_cars,mix
+comparaison entre deux voitures,compare_cars,mix
+match entre deux voitures,compare_cars,mix
+compare les deux,compare_cars,mix
+laquelle tu prendrais,compare_cars,mix
+laquelle consomme moins,compare_cars,mix
+laquelle se revend mieux,compare_cars,mix
+plutôt l'une ou l'autre ?,compare_cars,mix
+duel de voitures,compare_cars,mix
+شكون حسن فيهم؟,compare_cars,ar
+اشمن وحدة حسن؟,compare_cars,ar
+محير بين جوج,compare_cars,ar
+قارنهم ليا,compare_cars,ar
+شنو الفرق بيناتهم؟,compare_cars,ar
+وحدة ولا الاخرى؟,compare_cars,ar
+Cerato ou Palio lequel,compare_cars,mix
+Sandero ou Cerato lequel,compare_cars,mix
+Serie 3 ou C4 lequel,compare_cars,mix
+Rav4 ou Fiesta pour une famille,compare_cars,mix
+Classe E ou Fiesta pour une famille,compare_cars,mix
+Rio ou Symbol pour une famille,compare_cars,mix
+Megane wla Evoque ahsan,compare_cars,mix
+Swift wla Astra ahsan,compare_cars,mix
+208 wla Jeep Renegade ahsan,compare_cars,mix
+Jeep Renegade ola Qashqai chno nakhod,compare_cars,mix
+C4 ola Dokker chno nakhod,compare_cars,mix
+Captur ola Clio chno nakhod,compare_cars,mix
+Kangoo vs Serie 5 fiabilité,compare_cars,mix
+Qashqai vs Fiesta fiabilité,compare_cars,mix
+Golf 6 vs Octavia fiabilité,compare_cars,mix
+entre Santa Fe et Logan,compare_cars,mix
+entre Kuga et Elantra,compare_cars,mix
+entre Accent et 3008,compare_cars,mix
+Picanto et i20 laquelle,compare_cars,mix
+Rio et Clio laquelle,compare_cars,mix
+Megane et Golf 6 laquelle,compare_cars,mix
+Berlingo wla Picanto f lmazot,compare_cars,mix
+500 wla C3 f lmazot,compare_cars,mix
+Q5 wla Clio 4 f lmazot,compare_cars,mix
+plutôt Qashqai ou 500 ?,compare_cars,mix
+plutôt Picanto ou Santa Fe ?,compare_cars,mix
+plutôt 500 ou Qashqai ?,compare_cars,mix
+Sportage 2015 contre i20 2015,compare_cars,mix
+208 2006 contre Accent 2006,compare_cars,mix
+Captur 2023 contre Accent 2023,compare_cars,mix
+باسات ولا إيبيزا؟,compare_cars,ar
+سانديرو ولا بولو؟,compare_cars,ar
+تيغوان ولا توسان؟,compare_cars,ar
+شكون حسن إيبيزا ولا باليو؟,compare_cars,ar
+شكون حسن داستر ولا باليو؟,compare_cars,ar
+شكون حسن كورولا ولا بارتنر؟,compare_cars,ar
+قارن ليا كورولا و باليو,compare_cars,ar
+قارن ليا كانغو و ياريس,compare_cars,ar
+قارن ليا توسان و بيرلينغو,compare_cars,ar
+combien perd une Peugeot 3008 par an ?,depreciation,fr
+combien perd une Tucson par an ?,depreciation,fr
+la Renault Kangoo perd de la valeur vite ?,depreciation,fr
+la Peugeot 208 perd de la valeur vite ?,depreciation,fr
+décote de la Mercedes Classe C,depreciation,fr
+décote de la Dacia Logan,depreciation,fr
+quelle est la décote d'une Range Rover Evoque ?,depreciation,fr
+quelle est la décote d'une Dokker ?,depreciation,fr
+ma Peugeot 208 2006 vaudra combien dans 3 ans ?,depreciation,fr
+ma BMW Serie 3 2009 vaudra combien dans 3 ans ?,depreciation,fr
+est-ce que la Megane garde sa valeur ?,depreciation,fr
+est-ce que la Peugeot 3008 garde sa valeur ?,depreciation,fr
+la Renault Kangoo se revend bien ?,depreciation,fr
+la Fiat Uno se revend bien ?,depreciation,fr
+combien je perds si j'achète une Range Rover Evoque et je la revends dans 3 ans ?,depreciation,fr
+combien je perds si j'achète une Kia Sportage et je la revends dans 3 ans ?,depreciation,fr
+dépréciation Tucson,depreciation,fr
+la valeur de la Peugeot 3008 baisse de combien chaque année ?,depreciation,fr
+la valeur de la Golf 7 baisse de combien chaque année ?,depreciation,fr
+chhal katn9ss Citroen C3 f l3am ?,depreciation,da
+chhal katn9ss Toyota Corolla f l3am ?,depreciation,da
+wach Ford Focus katn9ss bzaf f taman ?,depreciation,da
+wach Dokker katn9ss bzaf f taman ?,depreciation,da
+Clio 4 katb9a 3la taman dyalha ?,depreciation,da
+Kia Picanto katb9a 3la taman dyalha ?,depreciation,da
+ila chrit Peugeot 3008 2016 b chhal nbi3ha mn ba3d 3 snin ?,depreciation,da
+ila chrit Fiat Palio 2019 b chhal nbi3ha mn ba3d 3 snin ?,depreciation,da
+ch7al katkhser Dokker kol 3am ?,depreciation,da
+ch7al katkhser Hyundai Accent kol 3am ?,depreciation,da
+wach Fiat Palio katbi3 mzyan mn ba3d ?,depreciation,da
+wach Range Rover Evoque katbi3 mzyan mn ba3d ?,depreciation,da
+Audi A3 kathbet f taman wla la ?,depreciation,da
+Dacia Logan kathbet f taman wla la ?,depreciation,da
+chhal ghatswa Duster dyali mn hna 3 snin ?,depreciation,da
+chhal ghatswa Peugeot 208 dyali mn hna 3 snin ?,depreciation,da
+wach Peugeot 308 katkhser bzaf ?,depreciation,da
+wach Clio 4 katkhser bzaf ?,depreciation,da
+quelles voitures perdent le moins de valeur ?,depreciation,fr
+comment calculer la décote d'une voiture ?,depreciation,fr
+une voiture perd combien par an en moyenne ?,depreciation,fr
+la décote,depreciation,fr
+valeur de revente,depreciation,fr
+chhal katn9ss tomobil f l3am ?,depreciation,da
+tomobil katn9ss bzaf f taman ?,depreciation,da
+ch7al katkhser tonobil kol 3am ?,depreciation,da
+wach tomobil dyali ghat9ss f taman ?,depreciation,da
+taman dyal l3awda,depreciation,da
+شحال كتنقص لوغان فالعام؟,depreciation,ar
+واش غولف كتخسر بزاف فالثمن؟,depreciation,ar
+شحال غاتسوى كليو ديالي من هنا 3 سنين؟,depreciation,ar
+واش داستر كتبقى على الثمن ديالها؟,depreciation,ar
+شحال كتخسر الطوموبيل كل عام؟,depreciation,ar
+واش الطوموبيل كتنقص بزاف؟,depreciation,ar
+كم تخسر السيارة من قيمتها كل سنة؟,depreciation,ar
+واش بيكانتو كتبيع مزيان من بعد؟,depreciation,ar
+الديكوط ديال توسان,depreciation,ar
+katn9ss bzaf ?,depreciation,mix
+kat9ss f taman ?,depreciation,mix
+katkhser bzaf mn ba3d ?,depreciation,mix
+katb9a f taman ?,depreciation,mix
+katbi3 mzyan mn ba3d ?,depreciation,mix
+chhal katn9ss kol 3am,depreciation,mix
+chhal ghatswa mn ba3d 5 snin,depreciation,mix
+ila bghit nbi3ha mn ba3d,depreciation,mix
+wach katkhser f l3awda,depreciation,mix
+taman dyal l3awda chhal,depreciation,mix
+wach rbe7 ila chritha w bi3tha,depreciation,mix
+chhal ghanekhser ila bi3tha,depreciation,mix
+perd combien par an,depreciation,mix
+elle perd de la valeur ?,depreciation,mix
+elle garde sa valeur ?,depreciation,mix
+valeur dans 5 ans,depreciation,mix
+combien elle vaudra plus tard,depreciation,mix
+décote annuelle,depreciation,mix
+dépréciation par an,depreciation,mix
+taux de décote,depreciation,mix
+valeur de revente plus tard,depreciation,mix
+c'est un bon placement ?,depreciation,mix
+je vais perdre combien à la revente,depreciation,mix
+quelles voitures se revendent bien,depreciation,mix
+quelles marques gardent leur valeur,depreciation,mix
+est-ce qu'elle se dévalue vite,depreciation,mix
+كتنقص بزاف؟,depreciation,ar
+كتخسر فالثمن؟,depreciation,ar
+شحال كتنقص كل عام؟,depreciation,ar
+شحال غاتسوى من بعد 5 سنين؟,depreciation,ar
+واش كتبيع مزيان من بعد؟,depreciation,ar
+شحال غانخسر إلا بعتها؟,depreciation,ar
+ثمن العودة,depreciation,ar
+Ibiza perd combien par an,depreciation,mix
+A3 perd combien par an,depreciation,mix
+Hilux perd combien par an,depreciation,mix
+Focus garde sa valeur,depreciation,mix
+C-Elysee garde sa valeur,depreciation,mix
+Golf 7 garde sa valeur,depreciation,mix
+décote i10,depreciation,mix
+décote Sportage,depreciation,mix
+décote Tiguan,depreciation,mix
+Civic 2007 vaudra combien dans 5 ans,depreciation,mix
+Golf 6 2007 vaudra combien dans 5 ans,depreciation,mix
+Evoque 2016 vaudra combien dans 5 ans,depreciation,mix
+Dokker katn9ss bzaf ?,depreciation,mix
+Civic katn9ss bzaf ?,depreciation,mix
+Touareg katn9ss bzaf ?,depreciation,mix
+Civic katkhser f taman ?,depreciation,mix
+Tipo katkhser f taman ?,depreciation,mix
+Lodgy katkhser f taman ?,depreciation,mix
+Megane katbi3 mzyan mn ba3d ?,depreciation,mix
+308 katbi3 mzyan mn ba3d ?,depreciation,mix
+Yaris katbi3 mzyan mn ba3d ?,depreciation,mix
+chhal katn9ss Touareg kol 3am,depreciation,mix
+chhal katn9ss Captur kol 3am,depreciation,mix
+chhal katn9ss Ibiza kol 3am,depreciation,mix
+شحال كتنقص سانديرو فالعام؟,depreciation,ar
+شحال كتنقص كورولا فالعام؟,depreciation,ar
+شحال كتنقص ميغان فالعام؟,depreciation,ar
+واش أكسنت كتخسر بزاف؟,depreciation,ar
+واش تيغوان كتخسر بزاف؟,depreciation,ar
+واش لوغان كتخسر بزاف؟,depreciation,ar
+واش سيمبول كتبيع مزيان من بعد؟,depreciation,ar
+واش دوكر كتبيع مزيان من بعد؟,depreciation,ar
+واش داستر كتبيع مزيان من بعد؟,depreciation,ar
+dans quelle ville acheter une Dacia Logan ?,best_city,fr
+dans quelle ville acheter une Sandero ?,best_city,fr
+où acheter une Peugeot 3008 moins chère ?,best_city,fr
+où acheter une Hyundai Accent moins chère ?,best_city,fr
+quelle ville est la moins chère pour une Skoda Octavia 2014 ?,best_city,fr
+quelle ville est la moins chère pour une Kia Sportage 2008 ?,best_city,fr
+prix de la Ford Focus selon la ville,best_city,fr
+prix de la Seat Ibiza selon la ville,best_city,fr
+la Sandero est moins chère à Casablanca ou à Tanger ?,best_city,fr
+la Golf 7 est moins chère à Casablanca ou à Tanger ?,best_city,fr
+meilleure ville pour acheter une Megane,best_city,fr
+meilleure ville pour acheter une Audi A3,best_city,fr
+où trouver le plus d'annonces de Range Rover Evoque ?,best_city,fr
+où trouver le plus d'annonces de Peugeot 208 ?,best_city,fr
+la Toyota Corolla est plus chère dans quelle ville ?,best_city,fr
+la Range Rover Evoque est plus chère dans quelle ville ?,best_city,fr
+fin nchri Range Rover Evoque rkhissa ?,best_city,da
+fin nchri Duster rkhissa ?,best_city,da
+f ina mdina Dacia Logan rkhisa ?,best_city,da
+f ina mdina Hyundai Accent rkhisa ?,best_city,da
+fin kayna Citroen C3 b taman mzyan ?,best_city,da
+fin kayna Megane b taman mzyan ?,best_city,da
+wach Hyundai Accent rkhissa f tanja wla f casa ?,best_city,da
+wach Ford Focus rkhissa f tanja wla f casa ?,best_city,da
+ina mdina fiha Renault Kangoo rkhas ?,best_city,da
+ina mdina fiha Peugeot 208 rkhas ?,best_city,da
+fin nl9a Kia Picanto 2006 rkhissa ?,best_city,da
+fin nl9a Fiat Palio 2009 rkhissa ?,best_city,da
+ach mn blad fiha Touareg rkhissa ?,best_city,da
+ach mn blad fiha Hyundai Accent rkhissa ?,best_city,da
+fin kaynin bzaf dyal Audi A3 ?,best_city,da
+fin kaynin bzaf dyal Clio 4 ?,best_city,da
+BMW Serie 3 fin katkon ghalya ?,best_city,da
+Peugeot 208 fin katkon ghalya ?,best_city,da
+ina mdina nmchi nchri fiha Ford Focus ?,best_city,da
+ina mdina nmchi nchri fiha Kia Picanto ?,best_city,da
+dans quelle ville les voitures sont moins chères ?,best_city,fr
+quelle ville pour acheter une voiture ?,best_city,fr
+les prix changent selon la ville ?,best_city,fr
+où acheter une voiture d'occasion au Maroc ?,best_city,fr
+fin nchri tomobil rkhissa ?,best_city,da
+ina mdina tomobilat fiha rkhas ?,best_city,da
+fin kaynin tonobilat rkhas ?,best_city,da
+wach f tanja tomobilat rkhas ?,best_city,da
+fin nmchi nchri tomobil ?,best_city,da
+ach mn mdina fiha taman mzyan ?,best_city,da
+فين نشري لوغان رخيصة؟,best_city,ar
+فاينا مدينة داستر رخيصة؟,best_city,ar
+واش كليو رخيصة فطنجة ولا فكازا؟,best_city,ar
+اينا مدينة فيها الطوموبيلات رخاص؟,best_city,ar
+فين نلقى غولف 7 بثمن مزيان؟,best_city,ar
+فين نمشي نشري طوموبيل؟,best_city,ar
+في أي مدينة السيارات أرخص؟,best_city,ar
+فين كاينين بزاف ديال بيكانتو؟,best_city,ar
+اش من مدينة فيها 208 رخيصة؟,best_city,ar
+fin rkhassa,best_city,mix
+fin nchriha rkhissa,best_city,mix
+f ina mdina rkhas,best_city,mix
+fin kaynin bzaf dyalha,best_city,mix
+fin nl9a bzaf d les annonces,best_city,mix
+f casa wla f rabat rkhas,best_city,mix
+wach f tanja rkhas,best_city,mix
+wach f lchmal rkhas,best_city,mix
+f janoub rkhas wla ghla,best_city,mix
+nmchi nchri mn tanja ?,best_city,mix
+ina mdina fiha taman mzyan,best_city,mix
+fin taman mzyan,best_city,mix
+où acheter moins cher,best_city,mix
+quelle ville est la moins chère,best_city,mix
+dans quelle ville acheter,best_city,mix
+ville la plus intéressante,best_city,mix
+c'est moins cher à casa ?,best_city,mix
+c'est moins cher dans le nord ?,best_city,mix
+tanger ou casa pour acheter ?,best_city,mix
+où trouver le plus de choix,best_city,mix
+dans quelle région les prix sont bas,best_city,mix
+ça vaut le coup d'aller à tanger ?,best_city,mix
+les prix à marrakech sont plus bas ?,best_city,mix
+comparer les prix par ville,best_city,mix
+فين رخيصة؟,best_city,ar
+فاينا مدينة رخاص؟,best_city,ar
+واش فطنجة رخاص؟,best_city,ar
+فين نلقى بزاف ديال الإعلانات؟,best_city,ar
+كازا ولا الرباط فين رخص؟,best_city,ar
+نمشي نشري من طنجة؟,best_city,ar
+Clio 4 moins chère où ?,best_city,mix
+Berlingo moins chère où ?,best_city,mix
+Fabia moins chère où ?,best_city,mix
+où acheter Rio,best_city,mix
+où acheter Palio,best_city,mix
+où acheter Astra,best_city,mix
+Corsa pas chère dans quelle ville,best_city,mix
+208 pas chère dans quelle ville,best_city,mix
+Rav4 pas chère dans quelle ville,best_city,mix
+fin rkhissa Swift,best_city,mix
+fin rkhissa Yaris,best_city,mix
+fin rkhissa Qashqai,best_city,mix
+Rio rkhissa fin ?,best_city,mix
+Logan rkhissa fin ?,best_city,mix
+Ibiza rkhissa fin ?,best_city,mix
+fin nl9a A3 b taman mzyan,best_city,mix
+fin nl9a Rio b taman mzyan,best_city,mix
+fin nl9a i10 b taman mzyan,best_city,mix
+ina mdina fiha Astra rkhissa,best_city,mix
+ina mdina fiha Golf 6 rkhissa,best_city,mix
+ina mdina fiha Kuga rkhissa,best_city,mix
+Evoque f tanja wla casa,best_city,mix
+2008 f tanja wla casa,best_city,mix
+Ibiza f tanja wla casa,best_city,mix
+فين نشري بيكانتو رخيصة؟,best_city,ar
+فين نشري كورولا رخيصة؟,best_city,ar
+فين نشري كانغو رخيصة؟,best_city,ar
+فاينا مدينة أكسنت رخيصة؟,best_city,ar
+فاينا مدينة باليو رخيصة؟,best_city,ar
+فاينا مدينة كادي رخيصة؟,best_city,ar
+فين نلقى باسات بثمن مزيان؟,best_city,ar
+فين نلقى دوكر بثمن مزيان؟,best_city,ar
+فين نلقى أكسنت بثمن مزيان؟,best_city,ar

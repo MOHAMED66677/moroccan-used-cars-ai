@@ -1,0 +1,15 @@
+{
+  "n_train": 577,
+  "cv_accuracy_ml": 0.6291,
+  "threshold": 0.25,
+  "emotions_test": {
+    "lexicon": 1.0,
+    "hybrid": 1.0,
+    "false_alarm": 0.0
+  },
+  "emotions_test_v2": {
+    "lexicon": 0.375,
+    "hybrid": 0.8125,
+    "false_alarm": 0.0909
+  }
+}

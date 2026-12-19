@@ -1,0 +1,4 @@
+﻿Modèle,MAE (MAD),RMSE (MAD),R²,R² (log),Erreur médiane (%),Temps (s)
+Régression linéaire,24521.0,77494.0,0.662,0.869,10.5,2.0
+Random Forest,16520.0,59646.0,0.8,0.914,6.9,23.0
+XGBoost,15353.0,55444.0,0.827,0.921,7.0,18.0

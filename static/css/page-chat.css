@@ -152,13 +152,13 @@ body.page-chat #site-footer { display: none; }      /* the footer would break th
 .verdict-line .badge .icon { width: 14px; height: 14px; }
 .goal-line { font-size: var(--fs-sm); margin: 0 0 var(--s3); }
 .goal-pill { display: inline-block; padding: 2px 10px; border-radius: var(--radius-pill); background: var(--primary-soft); color: var(--primary); font-weight: 600; font-size: var(--fs-xs); }
-.goal-pill.empty { background: rgba(255,255,255,0.04); color: var(--text-3); }
+.goal-pill.empty { background: rgba(var(--ink),0.04); color: var(--text-3); }
 .slots { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--s3); margin: 0; font-size: var(--fs-sm); }
 .slots dt { color: var(--text-3); }
 .slots dd { margin: 0; text-align: right; color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .slots dd.unknown { color: var(--text-3); font-weight: 400; }
 .slots dd.flash { animation: flash 1.2s var(--ease-out); }
-@keyframes flash { 0% { color: var(--primary); text-shadow: 0 0 12px rgba(255,255,255,0.6); } }
+@keyframes flash { 0% { color: var(--primary); text-shadow: 0 0 12px rgba(var(--ink),0.6); } }
 .tip p { margin: 0; font-size: var(--fs-sm); }
 
 /* ---------- Mobile: sidebar as a bottom sheet ---------- */
@@ -174,7 +174,7 @@ body.page-chat #site-footer { display: none; }      /* the footer would break th
 @keyframes sheet-in { from { transform: translateY(40px); opacity: 0; } }
 
 /* chip shown when the local LLM helped (amber, to tell it apart from the classifier chip) */
-.nlu-chip-llm { color: var(--primary); border-color: rgba(255, 255, 255, 0.4); margin-left: 6px; }
+.nlu-chip-llm { color: var(--primary); border-color: rgba(var(--ink), 0.4); margin-left: 6px; }
 
 /* Darija LLM switch + "slow answer" note under the typing dots */
 @media (max-width: 640px) { .llm-switch .nlu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }  /* hidden visually, still read by screen readers */

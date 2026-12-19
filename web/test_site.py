@@ -28,6 +28,9 @@ class Pages(SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 
 
+ThreadingHTTPServer.request_queue_size = 128                           # several browsers at once: do not refuse connections
+
+
 async def main(url):
     problems, opts = [], dict(locale="fr-FR", reduced_motion="reduce")
     async with async_playwright() as p:
@@ -101,6 +104,16 @@ async def main(url):
             wide = await page.evaluate("document.documentElement.scrollWidth - innerWidth")
             if wide > 0: problems.append(f"phone: page too wide by {wide}px")
             await shot(page, "phone")
+            await page.locator(".nav-toggle").click()                 # the open menu must be readable in both modes
+            for theme in ("dark", "light"):
+                await page.evaluate("t => { document.documentElement.dataset.theme = t }", theme)
+                await page.wait_for_timeout(500)                      # end of the colour transition
+                worst = await page.evaluate("""() => { const rgb = (c) => c.match(/[\\d.]+/g).map(Number);
+                  const lum = (c) => rgb(c).slice(0, 3).map((v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
+                  const bg = getComputedStyle(document.querySelector('.nav-links')).backgroundColor; if (rgb(bg).length > 3 && rgb(bg)[3] < 1) return 0;
+                  return Math.min(...[...document.querySelectorAll('.nav-links a')].map((a) => { const [x, y] = [lum(getComputedStyle(a).color), lum(bg)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); })); }""")
+                print(f"menu     : {theme} mode, contrast {worst:.1f}", flush=True)
+                if worst < 4.5: problems.append(f"phone menu hard to read in {theme} mode (contrast {worst:.1f})")
 
         for test in (chat, verifier, fixed, phone):               # one at a time: each page has a 3D scene
             try:

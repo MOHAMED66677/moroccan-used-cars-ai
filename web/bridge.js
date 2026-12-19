@@ -12,8 +12,8 @@
     if (!toast) {
       toast = document.createElement("div");
       toast.setAttribute("role", "status");
-      toast.style.cssText = "position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:900;max-width:calc(100vw - 32px);" +
-        "padding:12px 20px;border-radius:14px;background:var(--text);color:var(--bg);font:600 .9rem/1.35 var(--font);text-align:center;pointer-events:none";
+      toast.style.cssText = "position:fixed;left:16px;right:16px;top:calc(var(--nav-h) + 12px);margin-inline:auto;width:fit-content;z-index:40;" +   // under the menu, never over the text box
+        "padding:10px 18px;border-radius:14px;background:var(--text);color:var(--bg);font:600 .9rem/1.35 var(--font);text-align:center;pointer-events:none";
       document.body.append(toast);
     }
     toast.textContent = text;
@@ -22,7 +22,7 @@
   function start() {
     if (worker) return;
     state = "loading";
-    notice("Chargement de l'IA dans votre navigateur… Quelques secondes, surtout la première fois.");
+    notice("Chargement de l'IA… environ 10 secondes");
     worker = new Worker(BASE + "web/worker.js", { type: "module" });
     const fail = () => {
       if (state === "failed") return;
@@ -60,7 +60,11 @@
   window.fetch = async (input, init = {}) => {
     const path = typeof input === "string" ? input : "";
     if (!path.startsWith("/api/")) return realFetch(input, init);
-    if (path === "/api/about" || path === "/api/catalog") return realFetch(`${BASE}data/${path.slice(5)}.json`);
+    if (path === "/api/about" || path === "/api/catalog") {
+      const load = () => realFetch(`${BASE}data/${path.slice(5)}.json`);
+      return load().catch(() => new Promise((r) => setTimeout(r, 1500)).then(load))       // weak connection: try twice
+        .catch(() => json({ detail: "La connexion a été coupée. Rechargez la page." }, 503));
+    }
     if (path === "/api/llm-status") return json({ available: false, model: null });
     if (path === "/api/evaluate") {
       example ??= realFetch(BASE + "data/example.json").then((r) => r.json()).catch(() => null);

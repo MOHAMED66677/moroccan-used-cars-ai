@@ -39,7 +39,7 @@ async def main(url):
             page.set_default_timeout(120_000)
             page.on("pageerror", lambda e: problems.append(f"{name}: JS error {e}"))
             page.on("console", lambda m: print("          ", m.text, flush=True) if m.text.startswith("[IA]") else None)
-            page.on("response", lambda r: problems.append(f"{name}: {r.status} {r.url}") if r.status >= 400 and "hassan_ii" not in r.url and "favicon" not in r.url else None)
+            page.on("response", lambda r: problems.append(f"{name}: {r.status} {r.url}") if r.status >= 400 and "favicon" not in r.url else None)
             t = time.perf_counter()
             await page.goto(url + page_name, wait_until="domcontentloaded")
             return page, t
@@ -86,6 +86,8 @@ async def main(url):
             page, t = await visit("home", "")
             await expect(page.locator("#example-body")).to_contain_text("159 300")
             await expect(page.locator('.nav-links a[aria-current="page"]')).to_have_text("Accueil")
+            await page.wait_for_function("performance.getEntriesByType('resource').some(r => r.name.endsWith('hassan_ii.glb') && r.responseEnd > 0)", polling=300)
+            await expect(page.locator("#hero-3d.scene-ready")).to_have_count(1)
             await page.wait_for_timeout(2500); await shot(page, "home"); print("home     : example and menu OK", flush=True)
             page, _ = await visit("about", "a-propos")
             await expect(page.locator("main")).to_contain_text("15 353")

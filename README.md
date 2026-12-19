@@ -43,6 +43,8 @@ Les phrases en darija sont écrites à la main (`chatbot/darija.py`) : aucun mod
 ## Crédits
 
 - Données : MUCars-2024, Mendeley Data, DOI 10.17632/vjrbcb2rrt.2, CC BY 4.0 (nettoyées et filtrées pour ce projet)
+- Modèle 3D de la mosquée Hassan II (`static/models/hassan_ii.glb`) : modèle d'un tiers fourni sans nom d'auteur ni licence ;
+  auteur à créditer, retrait sur demande. Il n'est pas couvert par ce projet.
 - Pyodide (MPL 2.0), chargé depuis jsDelivr ; Three.js (MIT) ; polices Inter Tight, IBM Plex et Aref Ruqaa (OFL)
 
 Conseil indicatif, pas une garantie : faites toujours inspecter la voiture et vérifier les papiers.

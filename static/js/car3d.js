@@ -22,6 +22,9 @@ import { RoomEnvironment } from "/static/vendor/three/RoomEnvironment.js";
 import { GLTFLoader } from "/static/vendor/three/addons/loaders/GLTFLoader.js";
 
 const MODEL_URL = "/static/models/grand_taxi.glb";
+// Camera of the home scene when it sits between the texts (phones, tablets): lower and tilted up, so that the
+// whole minaret fits above the taxi. fov / pitch in degrees, side = part of the width the picture moves to the left.
+const STACKED_CAM = { fov: 34, dist: 13, height: 2.1, pitch: 4.5, side: 0.02, angle: 0.08 };
 const MOSQUE_SCALE = 19, MOSQUE_ROT = 0;   // size / orientation of the Hassan II model in the scene
 const VERDICT_COLORS = { neutral: 0xf2b544, good: 0x34d399, fair: 0x60a5fa, bad: 0xf87171 };
 
@@ -292,6 +295,7 @@ function buildCasablanca(scene, onReady = () => {}) {
 
   // the mosque stands on the line camera -> taxi, so it appears right behind the taxi
   const mosque = new THREE.Group(); mosque.name = "mosque"; mosque.position.set(-30, 0, -70); mosque.rotation.y = 0.12; scene.add(mosque);
+  mosque.visible = false;                              // simplified version: shown only if the real model cannot load
   const m = (geo, mat, x, y, z) => { const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); mosque.add(o); return o; };
   m(new THREE.BoxGeometry(46, 7, 14), stone, 6, 3.5, 0);
   for (let i = 0; i < 15; i++) m(new THREE.BoxGeometry(1.5, 3.6, 0.4), stoneDark, -15 + i * 3, 2.6, 7.05);   // arches
@@ -324,9 +328,8 @@ function buildCasablanca(scene, onReady = () => {}) {
     holder.rotation.y = MOSQUE_ROT;
     holder.add(model);
     mosque.parent.add(holder);
-    mosque.visible = false;
     onReady();
-  }).catch(() => {});
+  }).catch(() => { mosque.visible = true; onReady(); });
 
   // palms + street lamps along the road: they move to give the impression that the taxi drives
   const movers = [];
@@ -604,6 +607,17 @@ export function createCarScene(container, opts = {}) {
       camera.userData.lookY = phoneHero ? 1.6 : 2.3;
       camera.userData.height = phoneHero ? 2.1 : 2.2;
       camera.far = 400;
+      const stacked = window.innerWidth < 960;                     // same limit as the hero layout in page-home.css
+      camera.fov = stacked ? STACKED_CAM.fov : 30;
+      camera.userData.angle = stacked ? STACKED_CAM.angle : 0.18;
+      if (stacked) {
+        const c = STACKED_CAM;
+        Object.assign(camera.userData, { dist: c.dist, height: c.height, lookY: c.height + Math.tan(c.pitch * Math.PI / 180) * c.dist });
+        camera.setViewOffset(w, h, c.side * w, 0, w, h);
+        camera.updateProjectionMatrix();
+        requestRender();
+        return;
+      }
       // desktop: render as if this canvas were the LEFT part of a 1.5x wider frame -> the centred
       // composition (taxi + mosque behind it) moves to the right, perspective unchanged
       if (!phoneHero && !narrow) camera.setViewOffset(w * 1.5, h, 0, 0, w, h);
@@ -651,7 +665,7 @@ export function createCarScene(container, opts = {}) {
     pointer.x += (pointer.tx - pointer.x) * 0.04;
     pointer.y += (pointer.ty - pointer.y) * 0.04;
     const dist = camera.userData.dist || 9.6;
-    const camA = 0.18 + (animate ? pointer.x * 0.06 : 0);
+    const camA = (camera.userData.angle ?? 0.18) + (animate ? pointer.x * 0.06 : 0);
     const height = (camera.userData.height ?? (isHero ? 2.1 : 1.8)) + (animate ? -pointer.y * 0.15 : 0);
     camera.position.set(Math.sin(camA) * dist, height, Math.cos(camA) * dist);
     const shift = camera.userData.shift || 0;

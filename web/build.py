@@ -102,7 +102,7 @@ def rebase(text):
 
 def build_site():
     shutil.rmtree(DIST, ignore_errors=True)
-    shutil.copytree(ROOT / "static", DIST / "static", ignore=shutil.ignore_patterns("pages", "preview.html", "hassan*"))
+    shutil.copytree(ROOT / "static", DIST / "static", ignore=shutil.ignore_patterns("pages", "preview.html"))
     shutil.copytree(ROOT / "figures", DIST / "figures", ignore=shutil.ignore_patterns("*.csv"))
     (DIST / "web").mkdir(); (DIST / "data").mkdir()
     for f in ("bridge.js", "worker.js"):

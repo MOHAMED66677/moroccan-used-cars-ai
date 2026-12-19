@@ -104,6 +104,7 @@ async def main(url):
             print("home     : cards, list, price scale and floating header OK", flush=True)
             page, _ = await visit("about", "a-propos")
             await expect(page.locator("main")).to_contain_text("15 353")
+            await expect(page.locator("main")).to_contain_text("91 % en validation croisée, 96 % sur 100 messages nouveaux")
             bad = await page.evaluate("""async () => { const i=[...document.images]; i.forEach(x=>x.loading='eager'); await Promise.all(i.map(x=>x.decode().catch(()=>0))); return i.filter(x=>!x.naturalWidth && !x.src.startsWith('data:')).map(x=>x.src) }""")
             if bad: problems.append(f"about: broken images {bad}")
             print("about    : scores and figures OK", flush=True)

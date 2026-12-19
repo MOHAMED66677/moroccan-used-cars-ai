@@ -166,8 +166,8 @@ FIGURES = [
     ("08_model_comparison.png", "Comparaison des modèles", "XGBoost obtient la plus petite erreur."),
     ("09_predicted_vs_actual.png", "Prédit vs réel", "Les points suivent la diagonale : bonnes prédictions."),
     ("10_feature_importance.png", "Importance des variables", "L'âge et le modèle expliquent l'essentiel du prix."),
-    ("11_intent_confusion_matrix.png", "Matrice de confusion (chatbot)", "Les erreurs portent sur des intentions proches."),
-    ("12_intent_accuracy.png", "Accuracy du classifieur", "84 % en validation croisée, 95 % sur des phrases nouvelles (français + darija)."),
+    ("11_intent_confusion_matrix.png", "Matrice de confusion (chatbot)", "Principale difficulté : reconnaître les messages hors sujet (« Inconnu »)."),
+    ("12_intent_accuracy.png", "Accuracy du classifieur", "{cv} % en validation croisée, {new} % sur {n} messages nouveaux (français + darija)."),
 ]
 
 
@@ -186,6 +186,13 @@ def about():
     cleaning = [{"step": r["step"], "rows": int(r["rows"]), "removed": int(r["removed"])}
                 for r in _read_csv(ROOT / "figures" / "cleaning_log.csv")]
     intent = json.loads((ROOT / "models" / "intent_report.json").read_text(encoding="utf-8"))
+    scores = {"{cv}": f"{intent['cv_accuracy']:.0%}"[:-1], "{new}": f"{intent['heldout_v2_accuracy']:.0%}"[:-1], "{n}": str(intent["heldout_v2_n"])}
+
+    def caption(text):                        # the scores in the captions always come from the report
+        for key, value in scores.items():
+            text = text.replace(key, value)
+        return text
+
     data = bot.tools.data
     return {
         "dataset": {"name": "Moroccan Used Cars Dataset (MUCars-2024)", "source": "Mendeley Data",
@@ -199,5 +206,5 @@ def about():
         "cv_mae": b["cv_mae"],
         "price_range_coverage": 0.80,
         "intent": intent,
-        "figures": [{"url": f"/figures/{f}", "title": t, "caption": c} for f, t, c in FIGURES],
+        "figures": [{"url": f"/figures/{f}", "title": t, "caption": caption(c)} for f, t, c in FIGURES],
     }

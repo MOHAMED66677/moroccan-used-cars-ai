@@ -135,7 +135,7 @@ motionMQ.addEventListener("change", (e) => { motion.reduced = e.matches; });
 /* ---------- Layout: nav + footer ---------- */
 const LINKS = [
   { href: "/moroccan-used-cars-ai/", label: "Accueil", icon: "car" },
-  { href: "/moroccan-used-cars-ai/verifier", label: "Vérifier une annonce", icon: "gauge" },
+  { href: "/moroccan-used-cars-ai/verifier", label: "Vérifier une annonce", icon: "gauge", cta: true },
   { href: "/moroccan-used-cars-ai/chat", label: "Conseiller IA", icon: "message" },
   { href: "/moroccan-used-cars-ai/a-propos", label: "Données & modèles", icon: "chart" },
 ];
@@ -152,11 +152,12 @@ function renderNav() {
         <span class="brand-word"><b>MOROCCAN USED CARS<i>AI</i></b><small lang="ar">طوموبيلات مستعملة · المغرب</small></span>
       </a>
       <div class="nav-tools">
+        ${LINKS.filter((l) => l.cta && l.href !== path).map((l) => `<a class="nav-cta" href="${l.href}">Vérifier <span>une annonce</span></a>`).join("")}
         <button class="theme-toggle" type="button" id="theme-toggle"></button>
         <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu">${icon("menu")}</button>
       </div>
       <ul class="nav-links" id="nav-links">
-        ${LINKS.map((l) => `<li><a href="${l.href}" ${l.href === path ? 'aria-current="page"' : ""}>${l.label}</a></li>`).join("")}
+        ${LINKS.map((l) => `<li${l.cta && l.href !== path ? ' class="nav-dup"' : ""}><a href="${l.href}" ${l.href === path ? 'aria-current="page"' : ""}>${l.label}</a></li>`).join("")}
       </ul>
     </div>`;
   // light / dark theme toggle (dark = default brand look). The choice is saved in localStorage.
@@ -189,7 +190,7 @@ function renderNav() {
 function renderFooter() {
   const host = document.getElementById("site-footer");
   if (!host) return;
-  host.className = "footer";
+  host.className = "footer tone-invert";
   host.innerHTML = `
     <div class="container footer-inner">
       <div class="footer-cols">
@@ -208,7 +209,7 @@ function renderFooter() {
           <p>Conseil indicatif, pas une garantie.</p>
         </div>
       </div>
-      <p class="footer-word" aria-hidden="true">MOROCCAN USED CARS</p>
+      <p class="footer-word" aria-hidden="true"><span>MOROCCAN</span> <span>USED CARS</span></p>
     </div>`;
   document.body.classList.add("has-curtain-footer");
 }
@@ -245,26 +246,22 @@ export function countUp(el) {
   requestAnimationFrame(step);
 }
 
-/* ---------- Smart header: hides when you scroll down, comes back when you scroll up ---------- */
+/* ---------- Header: full width at the top, floating pill (with the main button) after a scroll ---------- */
 function setupSmartHeader() {
   const nav = document.getElementById("site-nav");
   if (!nav) return;
-  let lastY = window.scrollY, ticking = false;
-  window.addEventListener("scroll", () => {
+  let ticking = false;
+  const update = () => {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
       const y = window.scrollY;
-      const menuOpen = nav.querySelector(".nav-links.open");
-      if (y > lastY + 4 && y > 80 && !menuOpen) nav.classList.add("nav-hidden");     // going down
-      else if (y < lastY - 4 || y <= 80) nav.classList.remove("nav-hidden");        // going up / near the top
-      nav.classList.toggle("nav-scrolled", y > 10);
-      lastY = y;
+      nav.classList.toggle("nav-scrolled", y > 40);
       ticking = false;
     });
-  }, { passive: true });
-  // keyboard users: show the header when something inside it gets focus
-  nav.addEventListener("focusin", () => nav.classList.remove("nav-hidden"));
+  };
+  window.addEventListener("scroll", update, { passive: true });
+  update();                                     // page opened in the middle (back button, link to a section)
 }
 
 /* ---------- Boot ---------- */

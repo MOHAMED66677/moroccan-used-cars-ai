@@ -6,7 +6,7 @@
    4. stats strip: real numbers from GET /api/about (with count-up)
    The page still works if any of these fail (the HTML already has fallbacks).
    ========================================================================== */
-import { api, icon, fmtMAD, escapeHtml, hydrateIcons, setupReveal } from "/static/js/common.js";
+import { api, icon, fmtMAD, escapeHtml, hydrateIcons, setupReveal, motion } from "/static/js/common.js";
 
 /* Verdict text (from the API) -> key used by car3d.js and CSS classes */
 const VERDICT_KEY = { "Bonne affaire": "good", "Prix correct": "fair", "Trop cher": "bad" };
@@ -18,7 +18,7 @@ const VERDICT_HELP = {
   fair: "Prix correct : le prix demandé est dans la fourchette normale du marché pour cette voiture.",
   bad: "Trop cher : le prix demandé dépasse la fourchette haute. Négociez ou cherchez ailleurs.",
 };
-const DEFAULT_HELP = "Survolez ou touchez un verdict pour voir ce qu'il veut dire.";
+const DEFAULT_HELP = "Touchez un verdict pour voir sa zone de prix.";
 
 /* A do-nothing scene, used until (or if) the 3D scene is ready */
 let scene = { setVerdict() {}, pulse() {} };
@@ -49,13 +49,18 @@ function baseVerdict() { return selected || liveVerdict || "neutral"; }
 
 /** Show a verdict on the car (temporary preview on hover/focus). */
 function preview(v) {
+  zone(v);
   scene.setVerdict(v);
   scene.pulse();
   help.textContent = VERDICT_HELP[v];
 }
 
+/** Highlight the part of the price scale that matches a verdict (null = none). */
+function zone(v) { document.querySelector(".scale")?.setAttribute("data-zone", v || ""); }
+
 /** Go back to the selected / default state. */
 function restore() {
+  zone(selected);
   scene.setVerdict(baseVerdict());
   help.textContent = selected ? VERDICT_HELP[selected] : DEFAULT_HELP;
 }
@@ -70,6 +75,7 @@ for (const chip of chips) {
   chip.addEventListener("click", () => {
     selected = selected === v ? null : v;
     chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.verdict === selected)));
+    zone(selected);
     scene.setVerdict(baseVerdict());
     scene.pulse();
     help.textContent = selected ? VERDICT_HELP[selected] : DEFAULT_HELP;
@@ -96,17 +102,23 @@ async function loadExample() {
     const km = Number(EXAMPLE.mileage_km).toLocaleString("fr-FR").replace(/\u202f|\u00a0/g, " ");
 
     // all values coming from the server are escaped before going into HTML
+    // price scale: the normal range fills the middle half, so the three zones are always visible
+    const at = (price) => `${Math.min(96, Math.max(4, 25 + 50 * (price - r.low) / (r.high - r.low))).toFixed(1)}%`;
     body.innerHTML = `
-      <p class="example-car">${escapeHtml(EXAMPLE.brand)} ${escapeHtml(niceName(EXAMPLE.model))} · ${EXAMPLE.year}</p>
-      <p class="example-meta">${km} km · Diesel · Manuelle</p>
-      <dl class="example-prices">
-        <div><dt>Prix demandé</dt><dd>${fmtMAD(r.asking_price)}</dd></div>
-        <div><dt>Prix juste estimé</dt><dd>${fmtMAD(r.fair_price)}</dd></div>
-      </dl>
-      <div class="example-foot">
-        <span class="badge badge-${key}">${icon(VERDICT_ICON[key])} ${escapeHtml(r.verdict)}</span>
-        <span class="example-diff">Écart : <strong>${sign}${Math.round(r.diff_pct)} %</strong> · ${escapeHtml(r.decision)}</span>
+      <div class="example-top">
+        <div>
+          <p class="example-car">${escapeHtml(EXAMPLE.brand)} ${escapeHtml(niceName(EXAMPLE.model))} · ${EXAMPLE.year}</p>
+          <p class="example-meta">${km} km · Diesel · Manuelle</p>
+        </div>
+        <p class="example-answer"><strong>${escapeHtml(r.decision)}</strong><span>${icon(VERDICT_ICON[key])} ${escapeHtml(r.verdict)}, écart ${sign}${Math.round(r.diff_pct)} %</span></p>
+      </div>
+      <div class="scale" data-zone="">
+        <span class="scale-mark scale-fair" style="left:${at(r.fair_price)}">Juste prix <b>${fmtMAD(r.fair_price)}</b></span>
+        <div class="scale-bar"><i class="z-good"></i><i class="z-fair"></i><i class="z-bad"></i><span class="scale-dot" style="left:${at(r.fair_price)}"></span><span class="scale-dot scale-dot-ask" style="left:${at(r.asking_price)}"></span></div>
+        <span class="scale-mark scale-ask" style="left:${at(r.asking_price)}">Prix demandé <b>${fmtMAD(r.asking_price)}</b></span>
+        <div class="scale-ends"><span>${fmtMAD(r.low)}</span><span>${fmtMAD(r.high)}</span></div>
       </div>`;
+    zone(selected);
     card.setAttribute("aria-busy", "false");
 
     // the glow under the car takes the colour of this real verdict
@@ -146,8 +158,23 @@ async function loadStats() {
   }
 }
 
+/* ---------- 5. Sliding cards: the arrows move by one card ---------- */
+function setupCards() {
+  const track = document.getElementById("asks"), prev = document.getElementById("asks-prev"), next = document.getElementById("asks-next");
+  const move = (dir) => track.scrollBy({ left: dir * (track.children[1].offsetLeft - track.children[0].offsetLeft), behavior: motion.reduced ? "auto" : "smooth" });
+  prev.addEventListener("click", () => move(-1));
+  next.addEventListener("click", () => move(1));
+  const paint = () => {
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 8;
+  };
+  track.addEventListener("scroll", paint, { passive: true });
+  new ResizeObserver(paint).observe(track);
+}
+
 /* ---------- Boot ---------- */
 hydrateIcons(document);   // safe to call again (common.js already did it once)
 startScene();
 loadExample();
 loadStats();
+setupCards();

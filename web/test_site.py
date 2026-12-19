@@ -92,6 +92,16 @@ async def main(url):
             await page.wait_for_function("performance.getEntriesByType('resource').some(r => r.name.endsWith('hassan_ii.glb') && r.responseEnd > 0)", polling=300)
             await expect(page.locator("#hero-3d.scene-ready")).to_have_count(1)
             await page.wait_for_timeout(2500); await shot(page, "home"); print("home     : example and menu OK", flush=True)
+            await page.locator("#asks").scroll_into_view_if_needed()      # sliding cards: the arrow moves them, every link opens the chat
+            await page.locator("#asks-next").click()
+            await page.wait_for_function("document.getElementById('asks').scrollLeft > 200")
+            if await page.locator('#asks a[href*="/chat?q="]').count() != 5: problems.append("home: card links")
+            await page.locator(".how-list summary").nth(2).click()        # the list: one step open at a time
+            await expect(page.locator(".how-list details[open]")).to_have_count(1)
+            await page.locator('.chip[data-verdict="bad"]').click()
+            await expect(page.locator('.scale[data-zone="bad"]')).to_have_count(1)
+            await expect(page.locator(".nav-scrolled .nav-cta")).to_be_visible()
+            print("home     : cards, list, price scale and floating header OK", flush=True)
             page, _ = await visit("about", "a-propos")
             await expect(page.locator("main")).to_contain_text("15 353")
             bad = await page.evaluate("""async () => { const i=[...document.images]; i.forEach(x=>x.loading='eager'); await Promise.all(i.map(x=>x.decode().catch(()=>0))); return i.filter(x=>!x.naturalWidth && !x.src.startsWith('data:')).map(x=>x.src) }""")

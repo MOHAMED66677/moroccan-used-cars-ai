@@ -17,7 +17,8 @@ SHOTS = [("home", "", 390, 844, "dark"), ("home", "", 390, 844, "light"), ("home
          ("home", "", 768, 1024, "dark"), ("home", "", 1366, 768, "dark"), ("home", "", 1920, 1080, "light"),
          ("chat", "chat", 390, 844, "dark"), ("verifier", "verifier", 390, 844, "dark"), ("about", "a-propos", 390, 844, "dark"), ("chat", "chat", 360, 640, "light"),
          ("verifier", "verifier", 390, 844, "light"), ("about", "a-propos", 390, 844, "light"),
-         *((f"menu-{n}", u, 390, 844, t) for n, u in (("home", ""), ("chat", "chat"), ("verifier", "verifier"), ("about", "a-propos")) for t in ("light", "dark"))]
+         *((f"menu-{n}", u, 390, 844, t) for n, u in (("home", ""), ("chat", "chat"), ("verifier", "verifier"), ("about", "a-propos")) for t in ("light", "dark")),
+         ("menu2-home", "", 390, 844, "light"), ("menu2-about", "a-propos", 390, 844, "dark")]
 OVERFLOW = """() => { const w = document.documentElement.clientWidth; return [document.documentElement.scrollWidth - w, [...document.querySelectorAll('main *, header *')].filter((e) => {
   const r = e.getBoundingClientRect(); if (!r.width || (r.right <= w + 1 && r.left >= -1)) return false;
   for (let p = e.parentElement; p; p = p.parentElement) if (/auto|scroll|hidden|clip/.test(getComputedStyle(p).overflowX)) return false; return true; })
@@ -42,7 +43,9 @@ def shoot(base, job):
                 return f"{name} {w} {theme}: NO 3D {log}"
         else:
             g.goto(base + page)
-        if name.startswith("menu-"):                                 # the open phone menu
+        if name.startswith("menu"):                                  # the open phone menu ("menu2" = opened from the floating header)
+            if name.startswith("menu2"):
+                g.evaluate("scrollTo({ top: 1000, behavior: 'instant' })"); g.wait_for_selector(".nav-scrolled")
             g.locator(".nav-toggle").click()
             g.wait_for_timeout(1200)
             g.screenshot(path=str(OUT / f"{name}_{w}_{theme}.png"))

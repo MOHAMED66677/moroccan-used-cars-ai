@@ -37,11 +37,11 @@
             <span class="nlu-track" aria-hidden="true"><span class="nlu-thumb"></span></span>
             <span class="nlu-label">Afficher l'analyse IA</span>
           </label>
-          <!-- Darija LLM toggle: rewrite Darija answers with the local LLM (Atlas-Chat in Ollama) -->
-          <label class="nlu-switch llm-switch" id="llm-switch" title="Réécrire les réponses en darija avec le modèle de langage local Atlas-Chat (Ollama). Plus lent : environ 45 secondes par réponse.">
-            <input type="checkbox" id="llm-toggle" role="switch" disabled>
+          <!-- Darija toggle: answer in Darija when the user writes Darija (sentences of chatbot/darija.py) -->
+          <label class="nlu-switch llm-switch" title="Si vous écrivez en darija, le conseiller répond en darija, en lettres latines ou arabes">
+            <input type="checkbox" id="darija-toggle" role="switch" checked>
             <span class="nlu-track" aria-hidden="true"><span class="nlu-thumb"></span></span>
-            <span class="nlu-label">Réponses en darija <span class="llm-hint" id="llm-hint">(IA locale indisponible)</span></span>
+            <span class="nlu-label">Réponses en darija</span>
           </label>
           <button type="button" class="btn btn-ghost btn-sm icon-btn details-btn" id="details-btn" aria-controls="chat-side" aria-expanded="false">
             <i data-icon="info"></i><span>Détails</span>

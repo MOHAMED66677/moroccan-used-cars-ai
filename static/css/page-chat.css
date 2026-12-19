@@ -177,9 +177,6 @@ body.page-chat #site-footer { display: none; }      /* the footer would break th
 .nlu-chip-llm { color: var(--primary); border-color: rgba(255, 255, 255, 0.4); margin-left: 6px; }
 
 /* Darija LLM switch + "slow answer" note under the typing dots */
-.llm-switch input:disabled ~ .nlu-track, .llm-switch input:disabled ~ .nlu-label { opacity: 0.5; cursor: not-allowed; }
-.llm-hint { color: var(--text-3); font-weight: 400; }
-.msg.typing[data-llm] .msg-body::after { content: attr(data-llm); display: block; margin-top: 6px; font-size: var(--fs-xs); color: var(--text-3); }
 @media (max-width: 640px) { .llm-switch .nlu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }  /* hidden visually, still read by screen readers */
 
 /* Phones: two switches + two buttons do not fit next to the title.
@@ -193,3 +190,7 @@ body.page-chat #site-footer { display: none; }      /* the footer would break th
   .chat-status { display: none; }
   .chat-actions { gap: 6px; flex-shrink: 0; }
 }
+
+/* Answers in Arabic script: right to left, with the list bullets on the right */
+.bubble[dir="rtl"] { text-align: right; line-height: 1.8; }
+.bubble[dir="rtl"] ul { padding-left: 0; margin-left: 0; padding-right: 1.25em; }

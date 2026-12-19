@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script src="/moroccan-used-cars-ai/web/bridge.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moroccan Used Cars AI — le juste prix de votre voiture d'occasion</title>
+  <meta name="description" content="Moroccan Used Cars AI estime le juste prix d'une voiture d'occasion au Maroc grâce au machine learning et vous dit s'il faut acheter, négocier ou passer votre chemin.">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="icon" type="image/svg+xml" href="/moroccan-used-cars-ai/static/img/logo/logo-a-soleil.svg">
+  <link rel="preload" href="/moroccan-used-cars-ai/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/moroccan-used-cars-ai/static/fonts/archivo-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/moroccan-used-cars-ai/static/models/grand_taxi.glb" as="fetch" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("muc-theme") || "dark";</script>
+  <link rel="stylesheet" href="/moroccan-used-cars-ai/static/css/style.css">
+  <link rel="stylesheet" href="/moroccan-used-cars-ai/static/css/page-home.css">
+  <!-- "three" -> local copy of Three.js (the hero has a 3D scene) -->
+  <script type="importmap">{ "imports": { "three": "/moroccan-used-cars-ai/static/vendor/three/three.module.js" } }</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header id="site-nav"></header>
+
+  <main id="main">
+
+    <!-- ===================== 1. HERO ===================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Layer 2: gradients so the text stays readable on the photo -->
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <!-- Layer 3: the 3D grand taxi (modelled in Blender). Drag or arrow keys to turn it. -->
+      <div class="hero-scene" id="hero-3d" tabindex="0" role="img"
+           aria-label="Scène 3D : un grand taxi Mercedes 240D roule devant la mosquée Hassan II de Casablanca au lever du soleil."></div>
+
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><i data-icon="map-pin"></i> Casablanca · IA 100 % locale · Marché 2024</p>
+        <h1 id="hero-title" class="reveal" style="--d:80ms">Le <span class="text-gradient">juste prix</span> de votre voiture d'occasion.</h1>
+        <p class="hero-ar reveal" lang="ar" dir="rtl" style="--d:140ms">الثمن الصحيح ديال الطوموبيل ديالك، قبل ما تشريها.</p>
+        <p class="lead reveal" style="--d:200ms">Notre IA, entraînée sur 72 782 annonces marocaines, estime le prix juste et vous dit s'il faut acheter, négocier ou passer votre chemin — en français ou en darija.</p>
+
+        <div class="hero-ctas reveal" style="--d:260ms">
+          <a class="btn btn-primary" href="/moroccan-used-cars-ai/verifier"><i data-icon="gauge"></i> Vérifier une annonce</a>
+          <a class="btn btn-ghost" href="/moroccan-used-cars-ai/chat"><i data-icon="message"></i> Parler au conseiller IA</a>
+        </div>
+
+        <!-- Verdict chips: real buttons that recolour the glow under the 3D car -->
+        <div class="verdict-chips reveal" style="--d:340ms" role="group" aria-labelledby="chips-label">
+          <p class="chips-label" id="chips-label">Les 3 verdicts possibles :</p>
+          <div class="chips-row">
+            <button type="button" class="chip chip-good" data-verdict="good" aria-pressed="false" aria-describedby="chip-help">
+              <i data-icon="check-circle"></i> Bonne affaire
+            </button>
+            <button type="button" class="chip chip-fair" data-verdict="fair" aria-pressed="false" aria-describedby="chip-help">
+              <i data-icon="info"></i> Prix correct
+            </button>
+            <button type="button" class="chip chip-bad" data-verdict="bad" aria-pressed="false" aria-describedby="chip-help">
+              <i data-icon="x-circle"></i> Trop cher
+            </button>
+          </div>
+          <p class="chip-help muted" id="chip-help" aria-live="polite">Survolez ou touchez un verdict pour voir ce qu'il veut dire.</p>
+        </div>
+      </div>
+
+      <!-- "Model plate", like on car-brand websites -->
+      <div class="hero-plate reveal" style="--d:420ms">
+        <p class="plate-kicker">Grand taxi · modélisé dans Blender</p>
+        <p class="plate-name">Mercedes 240D <span>W123</span></p>
+        <p class="plate-meta">L'icône des routes marocaines · 1976 – 1985</p>
+        <p class="plate-hint"><i data-icon="map-pin"></i> Devant la mosquée Hassan II · scène 100 % 3D</p>
+      </div>
+
+      <!-- Live example: filled by page-home.js with a real call to POST /api/evaluate -->
+      <aside class="hero-example reveal" style="--d:500ms" aria-labelledby="example-title" aria-busy="true">
+        <div class="example-head">
+          <span class="example-tag"><span class="live-dot" aria-hidden="true"></span> <span id="example-title">Exemple réel</span></span>
+          <span class="muted example-src">calculé en direct</span>
+        </div>
+        <div class="example-body" id="example-body">
+          <div class="skeleton sk-line sk-title"></div>
+          <div class="skeleton sk-line"></div>
+          <div class="skeleton sk-line sk-short"></div>
+          <span class="sr-only">Chargement de l'exemple…</span>
+        </div>
+      </aside>
+
+
+    </section>
+
+    <!-- ===================== 3. STATS STRIP ===================== -->
+    <section class="stats-strip" aria-label="Chiffres clés du projet">
+      <div class="container">
+        <dl class="stats-grid" id="stats">
+          <div class="stat reveal">
+            <dt class="stat-label">Annonces analysées</dt>
+            <dd class="stat-value" id="stat-rows">72 782</dd>
+          </div>
+          <div class="stat reveal" style="--d:80ms">
+            <dt class="stat-label">Marques couvertes</dt>
+            <dd class="stat-value" id="stat-brands">73</dd>
+          </div>
+          <div class="stat reveal" style="--d:160ms">
+            <dt class="stat-label">Erreur médiane du modèle XGBoost</dt>
+            <dd class="stat-value" id="stat-error">≈ 7 %</dd>
+          </div>
+          <div class="stat reveal" style="--d:240ms">
+            <dt class="stat-label">Précision du chatbot (phrases nouvelles)</dt>
+            <dd class="stat-value" id="stat-intent">94 %</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===================== 4. LE PROBLÈME ===================== -->
+    <section class="section" aria-labelledby="problem-title">
+      <div class="container problem">
+        <div class="problem-intro reveal">
+          <p class="eyebrow"><i data-icon="search"></i> Le problème</p>
+          <h2 id="problem-title">Un même modèle, des prix qui varient du simple au double.</h2>
+          <p>Sur les sites d'annonces marocains, deux voitures presque identiques peuvent afficher des prix très différents. Sans repère fiable, l'acheteur négocie à l'aveugle.</p>
+          <p>Moroccan Used Cars AI apporte un <strong>deuxième avis basé sur les données</strong> : un prix juste, une fourchette réaliste et une recommandation claire.</p>
+        </div>
+        <figure class="question card reveal" style="--d:120ms">
+          <span class="question-mark" aria-hidden="true">«</span>
+          <blockquote>
+            <p>Comment le machine learning peut-il prédire le juste prix d'une voiture d'occasion au Maroc à partir de ses caractéristiques, et comment un chatbot IA peut-il utiliser cette prédiction pour aider l'acheteur à décider ?</p>
+          </blockquote>
+          <figcaption class="muted">Problématique du projet</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== 5. COMMENT ÇA MARCHE ===================== -->
+    <section class="section section-alt" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><i data-icon="layers"></i> Comment ça marche</p>
+          <h2 id="how-title">Trois étapes, quelques secondes.</h2>
+        </div>
+        <ol class="steps">
+          <li class="step reveal">
+            <span class="step-num" aria-hidden="true">01</span>
+            <span class="icon-badge"><i data-icon="car"></i></span>
+            <h3>Décrivez la voiture</h3>
+            <p>Marque, modèle, année, kilométrage, carburant, boîte… et le prix demandé.</p>
+          </li>
+          <li class="step reveal" style="--d:120ms">
+            <span class="step-num" aria-hidden="true">02</span>
+            <span class="icon-badge"><i data-icon="cpu"></i></span>
+            <h3>XGBoost estime le juste prix</h3>
+            <p>Un modèle entraîné sur ~73 000 annonces marocaines donne un prix et une fourchette.</p>
+          </li>
+          <li class="step reveal" style="--d:240ms">
+            <span class="step-num" aria-hidden="true">03</span>
+            <span class="icon-badge"><i data-icon="shield"></i></span>
+            <h3>Vous recevez le verdict</h3>
+            <p><strong>Acheter</strong>, <strong>Négocier</strong> ou <strong>Ne pas acheter</strong>, avec les raisons et les alertes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 6. FEATURES ===================== -->
+    <section class="section" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><i data-icon="zap"></i> Ce que vous pouvez faire</p>
+          <h2 id="features-title">Un outil, trois façons de décider.</h2>
+        </div>
+        <div class="grid grid-3">
+          <a class="card card-hover feature reveal" href="/moroccan-used-cars-ai/verifier">
+            <span class="icon-badge"><i data-icon="gauge"></i></span>
+            <h3>Vérifier une annonce</h3>
+            <p>Un formulaire simple, un verdict instantané : bonne affaire, prix correct ou trop cher.</p>
+            <span class="feature-link">Ouvrir le formulaire <i data-icon="arrow-right"></i></span>
+          </a>
+          <a class="card card-hover feature reveal" href="/moroccan-used-cars-ai/chat" style="--d:120ms">
+            <span class="icon-badge"><i data-icon="bot"></i></span>
+            <h3>Conseiller IA</h3>
+            <p>Il comprend le français et la darija : <q lang="ary-Latn">bghit tomobil b 80 alf</q>. Et il pose les bonnes questions.</p>
+            <span class="feature-link">Discuter <i data-icon="arrow-right"></i></span>
+          </a>
+          <a class="card card-hover feature reveal" href="/moroccan-used-cars-ai/chat" style="--d:240ms">
+            <span class="icon-badge"><i data-icon="wallet"></i></span>
+            <h3>Recherche par budget</h3>
+            <p>Demandez <q>Quelles voitures pour mon budget ?</q> : marques, modèles et années qui rentrent dans votre enveloppe.</p>
+            <span class="feature-link">Trouver une voiture <i data-icon="arrow-right"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. CHAT TEASER ===================== -->
+    <section class="section section-alt" aria-labelledby="teaser-title">
+      <div class="container teaser">
+        <div class="teaser-copy reveal">
+          <p class="eyebrow"><i data-icon="message"></i> Conseiller IA</p>
+          <h2 id="teaser-title">Posez votre question comme à un ami mécanicien.</h2>
+          <p>Notre chatbot tourne entièrement sur votre ordinateur : classifieur d'intentions maison, extraction des détails de la voiture et mémoire de la conversation. Aucune API externe.</p>
+          <a class="btn btn-primary" href="/moroccan-used-cars-ai/chat"><i data-icon="message"></i> Essayer le conseiller</a>
+        </div>
+        <!-- static example of a conversation (illustration, not live) -->
+        <figure class="mock-chat card reveal" style="--d:120ms" aria-label="Exemple de conversation avec le conseiller">
+          <div class="mock-head">
+            <span class="mock-avatar"><i data-icon="bot"></i></span>
+            <div>
+              <strong>Conseiller Moroccan Used Cars AI</strong>
+              <span class="muted mock-status"><span class="live-dot" aria-hidden="true"></span> en local</span>
+            </div>
+          </div>
+          <div class="bubbles">
+            <p class="bubble bubble-user"><span class="sr-only">Vous : </span><span lang="ary-Latn">l9it golf 7 2015 b 16 mlyon, wach nchriha ?</span></p>
+            <div class="bubble bubble-bot">
+              <span class="sr-only">Conseiller : </span>
+              <p><span class="badge badge-fair"><i data-icon="info"></i> Prix correct</span> <strong>Acheter</strong></p>
+              <p>Prix juste estimé : <strong>~156 300 DH</strong> (écart +2 %). 80 % des Golf 7 comparables sont entre 131 900 et 182 500 DH.</p>
+            </div>
+            <p class="bubble bubble-bot bubble-small"><span class="sr-only">Conseiller : </span>Vous voulez que je vérifie le kilométrage exact ?</p>
+          </div>
+          <figcaption class="muted mock-caption">Exemple de conversation (16 millions de centimes = 160 000 DH).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===================== 8. DISCLAIMER ===================== -->
+    <section class="container home-disclaimer" aria-label="Avertissement">
+      <p class="disclaimer reveal">
+        <i data-icon="info"></i>
+        <span>Moroccan Used Cars AI donne un <strong>conseil indicatif</strong> basé sur les annonces marocaines de 2024, <strong>pas une garantie</strong>. Faites toujours inspecter la voiture par un mécanicien et vérifiez les papiers avant d'acheter.</span>
+      </p>
+    </section>
+
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/moroccan-used-cars-ai/static/js/common.js"></script>
+  <script type="module" src="/moroccan-used-cars-ai/static/js/page-home.js"></script>
+</body>
+</html>

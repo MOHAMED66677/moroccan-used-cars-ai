@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Moroccan Used Cars AI">
+  <!-- Option B "La route": line art, the road leads to the minaret on the horizon -->
+  <rect width="64" height="64" rx="15" fill="#15171C"/>
+  <path d="M14 40 A18 18 0 0 1 50 40" fill="none" stroke="#F2B544" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>
+  <path d="M8 40 H56" stroke="#F4F1EA" stroke-width="2" stroke-linecap="round"/>
+  <path d="M29.8 40 V18.5 H34.2 V40 M30.9 18.5 V14.5 H33.1 V18.5 M32 14.5 V11" fill="none" stroke="#F4F1EA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M16 57 L30 41.5 M48 57 L34 41.5" stroke="#F2B544" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 45 v2.6 M32 50.6 v3.6" stroke="#F2B544" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

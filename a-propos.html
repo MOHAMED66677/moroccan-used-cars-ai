@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <script src="/moroccan-used-cars-ai/web/bridge.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Données & modèles — Moroccan Used Cars AI</title>
+  <meta name="description" content="Méthodologie de Moroccan Used Cars AI : jeu de données MUCars-2024, nettoyage, modèles de prix (XGBoost), chatbot local, architecture et limites.">
+  <meta name="theme-color" content="#0c0d10">
+  <link rel="icon" type="image/svg+xml" href="/moroccan-used-cars-ai/static/img/logo/logo-a-soleil.svg">
+  <link rel="preload" href="/moroccan-used-cars-ai/static/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.dataset.theme = localStorage.getItem("muc-theme") || "dark";</script>
+  <link rel="stylesheet" href="/moroccan-used-cars-ai/static/css/style.css">
+  <link rel="stylesheet" href="/moroccan-used-cars-ai/static/css/page-about.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header id="site-nav"></header>
+
+  <main id="main">
+    <!-- ===== 1. Page header + problem statement ===== -->
+    <section class="about-hero">
+      <div class="container">
+        <p class="eyebrow reveal"><i data-icon="chart"></i> Méthodologie</p>
+        <h1 class="reveal" style="--d:60ms">Données <span class="text-gradient">&amp; modèles</span></h1>
+        <p class="lead reveal" style="--d:120ms">
+          <strong>Problématique :</strong> Comment le machine learning peut-il prédire le juste prix d'une voiture d'occasion au Maroc,
+          et comment un chatbot peut-il utiliser cette prédiction pour aider l'acheteur&nbsp;?
+        </p>
+        <p id="about-error" class="about-error" role="alert" hidden></p>
+      </div>
+    </section>
+
+    <!-- Table of contents: sticky chip bar under the navigation -->
+    <nav class="toc" aria-label="Sommaire de la page">
+      <div class="container">
+        <ol class="toc-list">
+          <li><a href="#donnees">Données</a></li>
+          <li><a href="#nettoyage">Nettoyage</a></li>
+          <li><a href="#modeles">Modèles de prix</a></li>
+          <li><a href="#chatbot">Chatbot</a></li>
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#graphiques">Graphiques</a></li>
+          <li><a href="#limites">Limites</a></li>
+          <li><a href="#stack">Stack</a></li>
+          <li><a href="#citation">Citation</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <!-- ===== 2. Dataset ===== -->
+    <section class="section about-section" id="donnees" aria-labelledby="h-donnees">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="database"></i> 01</p>
+        <h2 id="h-donnees">Le jeu de données</h2>
+        <div class="dataset-layout">
+          <article class="card dataset-card reveal" id="dataset-card" aria-busy="true">
+            <div class="icon-badge"><i data-icon="database"></i></div>
+            <h3 id="ds-name"><span class="skeleton sk-line" style="width:80%"></span></h3>
+            <dl class="ds-meta">
+              <div><dt>Source</dt><dd id="ds-source"><span class="skeleton sk-line"></span></dd></div>
+              <div><dt>DOI</dt><dd><a id="ds-doi" href="https://doi.org/10.17632/vjrbcb2rrt.2" rel="noopener">10.17632/vjrbcb2rrt.2</a></dd></div>
+              <div><dt>Licence</dt><dd id="ds-license"><span class="skeleton sk-line"></span></dd></div>
+            </dl>
+            <p class="muted ds-cols">
+              <strong>Colonnes utilisées :</strong> marque, modèle, année, kilométrage, carburant, boîte de vitesses,
+              puissance fiscale, état, origine, ville, équipements et prix.
+            </p>
+          </article>
+          <div class="ds-stats" id="ds-stats">
+            <!-- filled by page-about.js (skeletons while loading) -->
+            <div class="card stat-card"><span class="skeleton sk-num"></span><span class="skeleton sk-line"></span></div>
+            <div class="card stat-card"><span class="skeleton sk-num"></span><span class="skeleton sk-line"></span></div>
+            <div class="card stat-card"><span class="skeleton sk-num"></span><span class="skeleton sk-line"></span></div>
+            <div class="card stat-card"><span class="skeleton sk-num"></span><span class="skeleton sk-line"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. Cleaning ===== -->
+    <section class="section about-section" id="nettoyage" aria-labelledby="h-nettoyage">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="layers"></i> 02</p>
+        <h2 id="h-nettoyage">Nettoyage des données</h2>
+        <p class="lead">Chaque étape retire des annonces inutilisables. La barre montre la part des annonces brutes qui reste.</p>
+        <div class="card funnel-card reveal">
+          <ol class="funnel" id="funnel" aria-busy="true">
+            <li class="skeleton sk-row"></li><li class="skeleton sk-row"></li><li class="skeleton sk-row"></li>
+            <li class="skeleton sk-row"></li><li class="skeleton sk-row"></li>
+          </ol>
+        </div>
+        <ul class="notes grid grid-3">
+          <li class="card note reveal"><i data-icon="road"></i><p>Le kilométrage est donné en <strong>tranches</strong> : on garde le <strong>milieu de la tranche</strong>.</p></li>
+          <li class="card note reveal" style="--d:80ms"><i data-icon="alert"></i><p>Les kilométrages « 0–4 999 km » sont suspects pour une voiture ancienne : remplacés par la <strong>médiane de l'année</strong>.</p></li>
+          <li class="card note reveal" style="--d:160ms"><i data-icon="chart"></i><p>Les prix sont très asymétriques : le modèle prédit <strong>log(prix)</strong>, puis on revient en dirhams.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 4. Price models ===== -->
+    <section class="section about-section" id="modeles" aria-labelledby="h-modeles">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="cpu"></i> 03</p>
+        <h2 id="h-modeles">Modèles de prix</h2>
+        <p class="lead">Trois modèles comparés sur les mêmes données. Plus la MAE est petite, meilleur est le modèle.</p>
+
+        <div class="card table-card reveal">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Tableau des résultats (défilable)">
+            <table class="results">
+              <caption>Résultats sur le jeu de test (20 % des annonces)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Modèle</th>
+                  <th scope="col">MAE (DH)</th>
+                  <th scope="col">RMSE (DH)</th>
+                  <th scope="col">R²</th>
+                  <th scope="col">R² (log)</th>
+                  <th scope="col">Erreur médiane</th>
+                </tr>
+              </thead>
+              <tbody id="models-body">
+                <tr><td colspan="6"><span class="skeleton sk-line" style="width:100%"></span></td></tr>
+                <tr><td colspan="6"><span class="skeleton sk-line" style="width:100%"></span></td></tr>
+                <tr><td colspan="6"><span class="skeleton sk-line" style="width:100%"></span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="models-split">
+          <figure class="card mae-card reveal">
+            <figcaption><h3>Erreur moyenne absolue (MAE)</h3><p class="muted">En dirhams — plus court = meilleur.</p></figcaption>
+            <div class="mae-bars" id="mae-bars"><span class="skeleton sk-row"></span><span class="skeleton sk-row"></span><span class="skeleton sk-row"></span></div>
+          </figure>
+          <ul class="card model-notes reveal" id="model-notes" style="--d:100ms">
+            <li><i data-icon="layers"></i><span>Découpage <strong>train / test 80 / 20</strong> (aléatoire, graine fixe).</span></li>
+            <li><i data-icon="refresh"></i><span>Validation croisée <strong>5 plis</strong> : MAE ≈ <strong id="cv-mae">…</strong>, stable.</span></li>
+            <li><i data-icon="gauge"></i><span>La fourchette de prix affichée couvre <strong id="coverage">…</strong> des annonces du test.</span></li>
+            <li><i data-icon="sparkles"></i><span>Variables les plus importantes : <strong>âge, modèle, boîte, marque</strong>.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. Chatbot ===== -->
+    <section class="section about-section" id="chatbot" aria-labelledby="h-chatbot">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="message"></i> 04</p>
+        <h2 id="h-chatbot">Le chatbot</h2>
+        <p class="lead">Notre propre chatbot, entraîné par nous, sans grand modèle de langage ni API externe.</p>
+        <ol class="steps grid grid-4">
+          <li class="card step reveal">
+            <span class="step-num">1</span>
+            <div class="icon-badge"><i data-icon="brain"></i></div>
+            <h3>Intention</h3>
+            <p>TF-IDF sur les <strong>mots</strong> et les <strong>caractères</strong>, puis régression logistique.</p>
+          </li>
+          <li class="card step reveal" style="--d:80ms">
+            <span class="step-num">2</span>
+            <div class="icon-badge"><i data-icon="search"></i></div>
+            <h3>Entités</h3>
+            <p>Regex + listes : marques, modèles, villes, « 80 alf », « 8 mlyon »…</p>
+          </li>
+          <li class="card step reveal" style="--d:160ms">
+            <span class="step-num">3</span>
+            <div class="icon-badge"><i data-icon="refresh"></i></div>
+            <h3>Conversation</h3>
+            <p>Le gestionnaire garde en mémoire les détails et demande ceux qui manquent.</p>
+          </li>
+          <li class="card step reveal" style="--d:240ms">
+            <span class="step-num">4</span>
+            <div class="icon-badge"><i data-icon="zap"></i></div>
+            <h3>Outils + réponses</h3>
+            <p>Appel des outils de prix, puis réponse à partir de modèles de phrases.</p>
+          </li>
+        </ol>
+        <div class="intent-stats grid grid-3" id="intent-stats">
+          <div class="card stat-card"><span class="skeleton sk-num"></span><span class="skeleton sk-line"></span></div>
+          <div class="card stat-card"><span class="skeleton sk-num"></span><span class="skeleton sk-line"></span></div>
+          <div class="card stat-card"><span class="skeleton sk-num"></span><span class="skeleton sk-line"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. Architecture ===== -->
+    <section class="section about-section" id="architecture" aria-labelledby="h-architecture">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="layers"></i> 05</p>
+        <h2 id="h-architecture">Architecture</h2>
+        <p class="lead">Une requête suit ce chemin, de haut en bas. <span class="badge badge-good"><i data-icon="lock"></i> 100 % local, aucune API externe</span></p>
+
+        <div class="arch card reveal" role="img" aria-label="Schéma : le navigateur appelle FastAPI, qui utilise le classifieur d'intentions, l'extraction d'entités et le gestionnaire de conversation, puis les outils predict_price, evaluate_listing et cars_in_budget, qui s'appuient sur le modèle XGBoost et les données nettoyées.">
+          <div class="arch-row">
+            <div class="arch-box arch-client"><i data-icon="user"></i><div><strong>Navigateur</strong><span>HTML / CSS / JS + Three.js</span></div></div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"><span>requête HTTP (JSON)</span></div>
+          <div class="arch-row">
+            <div class="arch-box arch-server"><i data-icon="zap"></i><div><strong>FastAPI</strong><span><code>app.py</code></span></div></div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-group">
+            <span class="arch-label">Chatbot</span>
+            <div class="arch-row">
+              <div class="arch-box"><i data-icon="brain"></i><div><strong>Classifieur d'intentions</strong><span>TF-IDF + rég. logistique</span></div></div>
+              <div class="arch-box"><i data-icon="search"></i><div><strong>Extraction d'entités</strong><span>regex + listes</span></div></div>
+              <div class="arch-box"><i data-icon="message"></i><div><strong>Gestionnaire de conversation</strong><span>mémoire + questions</span></div></div>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-group">
+            <span class="arch-label">Outils</span>
+            <div class="arch-row">
+              <div class="arch-box arch-tool"><i data-icon="gauge"></i><div><strong><code>predict_price</code></strong><span>prix juste + fourchette</span></div></div>
+              <div class="arch-box arch-tool"><i data-icon="shield"></i><div><strong><code>evaluate_listing</code></strong><span>verdict + alertes</span></div></div>
+              <div class="arch-box arch-tool"><i data-icon="wallet"></i><div><strong><code>cars_in_budget</code></strong><span>voitures selon budget</span></div></div>
+            </div>
+          </div>
+          <div class="arch-arrow" aria-hidden="true"></div>
+          <div class="arch-row">
+            <div class="arch-box arch-data"><i data-icon="cpu"></i><div><strong>Modèle XGBoost</strong><span>fichier <code>joblib</code></span></div></div>
+            <div class="arch-box arch-data"><i data-icon="database"></i><div><strong>Données nettoyées</strong><span><span id="arch-rows">72 782</span> annonces</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. Figures gallery ===== -->
+    <section class="section about-section" id="graphiques" aria-labelledby="h-graphiques">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="chart"></i> 06</p>
+        <h2 id="h-graphiques">Graphiques</h2>
+        <p class="lead">Les figures du rapport. Cliquez pour agrandir (flèches ← → pour naviguer).</p>
+        <ul class="gallery" id="gallery">
+          <li class="skeleton sk-fig"></li><li class="skeleton sk-fig"></li><li class="skeleton sk-fig"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Lightbox for the figures -->
+    <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
+      <div class="lb-inner">
+        <div class="lb-head">
+          <p class="lb-count muted" id="lb-count"></p>
+          <button class="btn btn-sm lb-close" type="button" id="lb-close" aria-label="Fermer">
+            <i data-icon="x"></i>
+          </button>
+        </div>
+        <div class="lb-figure">
+          <img id="lb-img" src="data:," alt="">
+        </div>
+        <div class="lb-foot">
+          <button class="btn btn-sm" type="button" id="lb-prev" aria-label="Graphique précédent">←<span class="lb-btn-text">Précédent</span></button>
+          <div class="lb-text">
+            <h3 id="lb-title"></h3>
+            <p id="lb-caption"></p>
+          </div>
+          <button class="btn btn-sm" type="button" id="lb-next" aria-label="Graphique suivant"><span class="lb-btn-text">Suivant</span>→</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ===== 8. Limits & future work ===== -->
+    <section class="section about-section" id="limites" aria-labelledby="h-limites">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="alert"></i> 07</p>
+        <h2 id="h-limites">Limites &amp; améliorations</h2>
+        <div class="grid grid-2">
+          <article class="card limits reveal">
+            <h3><span class="badge badge-warn"><i data-icon="alert"></i> Limites</span></h3>
+            <ul class="check-list">
+              <li>Données de <strong>2024 uniquement</strong> : le marché évolue.</li>
+              <li>Kilométrages souvent <strong>sous-déclarés</strong> par les vendeurs.</li>
+              <li>Prix d'annonce ≠ <strong>prix de vente réel</strong> (négociation).</li>
+              <li>Modèles <strong>rares</strong> : moins d'exemples, prédiction moins fiable.</li>
+              <li>Pas de photos ni d'<strong>historique d'entretien</strong>.</li>
+              <li>Chatbot limité aux <strong>intentions apprises</strong>.</li>
+            </ul>
+          </article>
+          <article class="card future reveal" style="--d:100ms">
+            <h3><span class="badge badge-good"><i data-icon="sparkles"></i> Améliorations</span></h3>
+            <ul class="check-list">
+              <li><strong>LLM local avec Ollama</strong> pour des réponses plus naturelles.</li>
+              <li>Plus de phrases en <strong>darija</strong> dans l'entraînement.</li>
+              <li>Mise à jour <strong>régulière</strong> des données.</li>
+              <li>Analyse des <strong>photos</strong> de l'annonce.</li>
+              <li><strong>Historique des prix</strong> pour suivre les tendances.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. Tech stack ===== -->
+    <section class="section about-section" id="stack" aria-labelledby="h-stack">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="cpu"></i> 08</p>
+        <h2 id="h-stack">Stack technique</h2>
+        <p class="lead">Gratuit, open source, exécuté en local sur un ordinateur portable.</p>
+        <ul class="stack-list">
+          <li class="reveal"><strong>Python</strong><span>langage</span></li>
+          <li class="reveal" style="--d:40ms"><strong>pandas</strong><span>tableaux de données</span></li>
+          <li class="reveal" style="--d:80ms"><strong>NumPy</strong><span>calcul numérique</span></li>
+          <li class="reveal" style="--d:120ms"><strong>scikit-learn</strong><span>ML + chatbot</span></li>
+          <li class="reveal" style="--d:160ms"><strong>XGBoost</strong><span>modèle de prix</span></li>
+          <li class="reveal" style="--d:200ms"><strong>FastAPI</strong><span>serveur web</span></li>
+          <li class="reveal" style="--d:240ms"><strong>Three.js</strong><span>scène 3D</span></li>
+          <li class="reveal" style="--d:280ms"><strong>HTML / CSS / JS</strong><span>interface</span></li>
+          <li class="reveal" style="--d:320ms"><strong>Blender</strong><span>taxi 3D modélisé par script</span></li>
+          <li class="reveal" style="--d:360ms"><strong>Ollama + Atlas-Chat</strong><span>LLM darija local (option)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 10. Citation ===== -->
+    <section class="section about-section" id="citation" aria-labelledby="h-citation">
+      <div class="container">
+        <p class="eyebrow"><i data-icon="info"></i> 09</p>
+        <h2 id="h-citation">Citation</h2>
+        <div class="card cite-card reveal">
+          <blockquote class="cite-text" id="cite-text">Moroccan Used Cars Dataset (MUCars - 2024), Version 2 (2024). Mendeley Data. https://doi.org/10.17632/vjrbcb2rrt.2 — Licence CC BY 4.0.</blockquote>
+          <div class="cite-actions">
+            <button class="btn btn-primary" type="button" id="copy-cite"><i data-icon="check"></i> Copier la citation</button>
+            <span class="cite-status" id="cite-status" role="status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="disclaimer" style="margin-top:var(--s5)">
+          <i data-icon="info"></i>
+          <span>Les prédictions sont des estimations statistiques : un conseil indicatif, pas une garantie.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script type="module" src="/moroccan-used-cars-ai/static/js/common.js"></script>
+  <script type="module" src="/moroccan-used-cars-ai/static/js/page-about.js"></script>
+</body>
+</html>

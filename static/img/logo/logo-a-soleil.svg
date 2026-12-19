@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Moroccan Used Cars AI">
+  <!-- Option A "Soleil & minaret": the sun of the hero photo, the Hassan II minaret, the road -->
+  <defs>
+    <linearGradient id="sunA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F5F7"/><stop offset="1" stop-color="#8E8E95"/></linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="#0C0C0E"/>
+  <circle cx="32" cy="31" r="17" fill="url(#sunA)"/>
+  <!-- minaret: tower, lantern, finial -->
+  <rect x="27.6" y="15" width="8.8" height="27" fill="#0C0C0E"/>
+  <rect x="29.6" y="9.6" width="4.8" height="5.6" fill="#0C0C0E"/>
+  <rect x="31.4" y="5.2" width="1.2" height="4.6" fill="#0C0C0E"/>
+  <circle cx="32" cy="5.6" r="1.4" fill="#0C0C0E"/>
+  <rect x="28.8" y="19" width="6.4" height="1.2" fill="#8E8E95" opacity=".55"/>
+  <!-- horizon + road converging to the minaret -->
+  <rect x="9" y="42" width="46" height="2.2" rx="1.1" fill="#F5F5F7"/>
+  <path d="M19 58 L30.6 45.5 M45 58 L33.4 45.5" stroke="#F5F5F7" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M32 48.5 v2.4 M32 53.6 v3" stroke="#0C0C0E" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

@@ -114,7 +114,7 @@ code { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-siz
 .brand-word b { font-family: var(--font-display); font-weight: 600; font-size: 0.82rem; letter-spacing: 0.2em; }
 .brand-word b i { font-style: normal; font-weight: 300; color: var(--text-2); margin-left: 6px; letter-spacing: 0.2em; }
 .brand-word small { font-family: "IBM Plex Sans Arabic", var(--font); font-size: 0.72rem; color: var(--text-3); margin-top: 4px; font-weight: 400; direction: rtl; text-align: left; }
-@media (max-width: 420px) { .brand-word b { font-size: 0.8rem; } .brand-word small { display: none; } }
+@media (max-width: 420px) { .brand-word b { font-size: 0.72rem; letter-spacing: 0.12em; } .brand-word b i { margin-left: 4px; letter-spacing: 0.1em; } .brand-word small { display: none; } }
 .nav-links { display: none; align-items: center; gap: var(--s1); list-style: none; margin: 0; padding: 0; }
 .nav-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius-pill);
   color: var(--text-2); text-decoration: none; font-weight: 500; font-size: var(--fs-sm); transition: color var(--t-fast), background var(--t-fast); }
@@ -285,6 +285,7 @@ svg.icon { color: inherit !important; }
 .has-curtain-footer main { position: relative; z-index: 1; background: var(--bg); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5); }
 .has-curtain-footer .footer { position: sticky; bottom: 0; z-index: 0; }
 @media (prefers-reduced-motion: reduce) { .has-curtain-footer .footer { position: static; } }
+@media (max-width: 799px) { .has-curtain-footer .footer { position: static; } }   /* on a phone the footer is as tall as the screen: no curtain */
 
 /* Smart header: fast slide up/down (transform only = smooth on phones too) */
 .nav { transition: transform 220ms var(--ease-out), background 220ms, border-color 220ms; will-change: transform; }

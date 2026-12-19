@@ -136,7 +136,9 @@ async function loadStats() {
     setCount("stat-rows", a.dataset?.clean_rows);
     setCount("stat-brands", a.dataset?.brands);
     if (xgb) setCount("stat-error", Math.round(xgb.median_error_pct), { prefix: "≈ ", suffix: " %" });
-    if (a.intent?.manual_accuracy != null) setCount("stat-intent", Math.round(a.intent.manual_accuracy * 100), { suffix: " %" });
+    // the demanding test: realistic messages never used for training (the same number as on the "Données & modèles" page)
+    const acc = a.intent?.heldout_v2_accuracy ?? a.intent?.manual_accuracy;
+    if (acc != null) setCount("stat-intent", Math.round(acc * 100), { suffix: " %" });
 
     setupReveal(document.getElementById("stats"));   // start the count-up when visible
   } catch (err) {

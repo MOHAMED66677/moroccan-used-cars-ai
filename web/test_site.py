@@ -102,6 +102,13 @@ async def main(url):
             await expect(page.locator('.scale[data-zone="bad"]')).to_have_count(1)
             await expect(page.locator(".nav-scrolled .nav-cta")).to_be_visible()
             print("home     : cards, list, price scale and floating header OK", flush=True)
+            for w, h in ((360, 640), (390, 844), (768, 1024), (1440, 900)):   # the 3D picture must touch both edges of the screen
+                await page.set_viewport_size({"width": w, "height": h})
+                try:
+                    await page.wait_for_function("""() => { const r = document.querySelector('#hero-3d canvas').getBoundingClientRect();
+                      return r.left <= 0.5 && r.right >= document.documentElement.clientWidth - 0.5 }""", timeout=5000)
+                except Exception: problems.append(f"home: gap beside the 3D picture at {w}px")
+            print("home     : 3D picture from edge to edge (360 to 1440 px) checked", flush=True)
             page, _ = await visit("about", "a-propos")
             await expect(page.locator("main")).to_contain_text("15 353")
             await expect(page.locator("main")).to_contain_text("91 % en validation croisée, 96 % sur 100 messages nouveaux")

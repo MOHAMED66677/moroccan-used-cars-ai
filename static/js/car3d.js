@@ -380,7 +380,8 @@ function buildCasablanca(scene, onReady = () => {}) {
     const g = i % 2 === 0 ? palm() : lamp();
     g.position.set(-10 + i * 7, 0, -7.5);              // only on the right side (the text is on the left)
     g.rotation.y = i % 2 === 0 ? i : 0;
-    if (i % 2 === 0) g.scale.setScalar(0.8 + (i % 3) * 0.18);     // palms of different heights
+    // palms of different heights; smaller on phones, where the picture is low and would cut their leaves
+    if (i % 2 === 0) g.scale.setScalar((0.8 + (i % 3) * 0.18) * (window.innerWidth < 960 ? 0.62 : 1));
     scene.add(g); movers.push(g);
   }
   /** night (dark theme) or day (light theme): fog, sea, marble, mosque floodlights, street lamps */

@@ -14,7 +14,7 @@ cd "$TMP/site"
 git config user.name MOHAMED66677
 git config user.email MOHAMED66677@users.noreply.github.com
 git config core.autocrlf false
-git rm -rq .
+git rm -rqf .                # only this temporary copy: everything is replaced by dist/
 tar -C "$DIST" --exclude=.git -cf - . | tar -xf -
 git add -A
 git diff --cached --quiet || { git commit -q -m "Publish: ${1:?say what changed}

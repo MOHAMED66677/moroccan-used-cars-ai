@@ -17,9 +17,7 @@ git config core.autocrlf false
 git rm -rqf .                # only this temporary copy: everything is replaced by dist/
 tar -C "$DIST" --exclude=.git -cf - . | tar -xf -
 git add -A
-git diff --cached --quiet || { git commit -q -m "Publish: ${1:?say what changed}
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"; git push -q origin gh-pages; }
+git diff --cached --quiet || { git commit -q -m "Publish: ${1:?say what changed}"; git push -q origin gh-pages; }
 
 # every page, script, style and the engine must be the new version (GitHub needs about a minute)
 list=$(cd "$DIST" && find . -type f \( -name '*.html' -o -path './static/js/*' -o -path './static/css/*' -o -path './web/*' -o -path './static/models/*' \) | sed 's|^\./||')
